@@ -28,6 +28,7 @@ def parse_args(argv):
     p.add_argument("--resume", action="store_true")
     p.add_argument("--model", default=MODEL)
     p.add_argument("--revision", help="default: the pin in families.py")
+    p.add_argument("--trust-remote-code", action="store_true", help="allow model code outside the pinned revision; read it first")
     p.add_argument("--device", default="cuda")
     p.add_argument("--dtype", choices=("bf16", "fp16", "fp32"), default="bf16",
                    help="base weights and arithmetic; adapters stay fp32. fp16 is for GPUs without bf16 (T4)")
@@ -141,7 +142,7 @@ def train(a):
     sft.check_protected(rows, ids, hashes)
     import torch, peft
 
-    _, family, a.revision = families.resolve(a.model, a.revision)
+    _, family, a.revision = families.resolve(a.model, a.revision, a.trust_remote_code)
     fast = sft.check_fast_kernels() if family["fast"] else {"causal_conv1d": None, "fla": None}
     device = torch.device(a.device)
     dtype = dict(bf16=torch.bfloat16, fp16=torch.float16, fp32=torch.float32)[a.dtype]

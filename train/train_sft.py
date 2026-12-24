@@ -463,6 +463,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
         p.add_argument(name, type=typ, default=dflt)
     p.add_argument("--source-sampling", choices=("none",), default="none")
     p.add_argument("--model", default=MODEL_ID); p.add_argument("--revision"); p.add_argument("--device", default="cuda")
+    p.add_argument("--trust-remote-code", action="store_true", help="allow model code outside the pinned revision; read it first")
     p.add_argument("--resume", action="store_true")
     p.add_argument("--grad-ckpt", action=argparse.BooleanOptionalAction, default=False)
     p.add_argument("--require-fast", action=argparse.BooleanOptionalAction, default=True)
@@ -530,7 +531,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if not args.bench and args.out is None: raise RuntimeError("--out is required unless --bench is set")
     if min(args.epochs, args.eff_batch, args.tokens_per_micro, args.max_len) < 1 or (args.max_steps is not None and args.max_steps < 1):
         raise RuntimeError("Invalid non-positive step/batch/length argument")
-    _, family, args.revision = families.resolve(args.model, args.revision)
+    _, family, args.revision = families.resolve(args.model, args.revision, args.trust_remote_code)
     fast_vers = check_fast_kernels() if args.require_fast and family["fast"] else {"causal_conv1d": None, "fla": None}
     data_sha = verify_data_sha256(args.data, args.data_sha256)
     prot_ids, prot_hashes, prot_meta = load_protected_sets(args.protected)
@@ -603,7 +604,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     step = start_epoch = start_pos = sup_total = ex_total = 0
     elapsed_prev, loss_hist, val_hist = 0.0, [], []
     if args.resume:
-        ck = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+        ck = torch.load(ckpt_path, map_location="cpu", weights_only=True)
         verify_checkpoint_compat(ck, cfg_hash, args.method, args.max_steps, total_steps)
         _restore_weights(model, ck["weights"], args.method); optimizer.load_state_dict(ck["optimizer"])
         step, start_epoch, start_pos = int(ck["step"]), int(ck["epoch"]), int(ck["pos"])

@@ -1,4 +1,4 @@
-"""What differs between model families, read by train_sft.py and train_pref.py. Test: python test_families.py"""
+"""What differs between model families, read by train_sft.py and train_pref.py."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -48,8 +48,11 @@ FAMILIES = {
 }
 
 
-def resolve(model_id, revision=None):
-    """(family name, settings, revision). Reads config.json only, so no repository code runs here."""
+def resolve(model_id, revision=None, trust=False):
+    """(family name, settings, revision). Reads config.json only, so no repository code runs here.
+
+    model_type is only a claim in the repository, so it must not be what allows its code to run: that needs
+    the exact pinned (read) revision, or trust=True from --trust-remote-code."""
     from transformers import PreTrainedConfig
     if revision is None and not Path(model_id).is_dir():
         revision = REVISIONS.get(model_id)
@@ -58,6 +61,10 @@ def resolve(model_id, revision=None):
     kind = PreTrainedConfig.get_config_dict(model_id, revision=revision)[0].get("model_type")
     if kind not in FAMILIES:
         raise ValueError(f"model_type {kind!r} has no entry in families.py")
+    pinned = not Path(model_id).is_dir() and model_id in REVISIONS and revision == REVISIONS[model_id]
+    if FAMILIES[kind]["remote"] and not (pinned or trust):
+        raise ValueError(f"{model_id} would run its own model code, and this is not the pinned revision; "
+                         "read that code, then pass --trust-remote-code")
     return kind, FAMILIES[kind], revision
 
 
