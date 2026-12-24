@@ -1,6 +1,6 @@
 # Small models on a laptop: what worked and what did not
 
-I tried to make small open language models (0.8B to 9B) better at maths and science with one laptop, a balance of Colab units and Kaggle's weekly GPU hours. This is the report and the evidence. The full write-up is in [`paper/paper.pdf`](paper/paper.pdf).
+I tried to make small open language models (0.8B to 9B) better at maths and science with one laptop, a balance of Colab units and Kaggle's weekly GPU hours. This is the report and the evidence. The full write-up is in [`paper/paper.pdf`](paper/paper.pdf). Its appendices give the methods in detail, every experiment including the failed ones, and the reading behind the plans.
 
 **Short answer: yes, there are gains.** The largest came from longer answers. Pair training added a small one on the final exam. Nothing new was discovered, and no public record was beaten.
 
@@ -26,7 +26,7 @@ The pair training was kept by a rule fixed in advance. A control trained on only
 | The same pairs on SmolSwarm-9B | Test unfinished. The untrained model already gets 92.4% right, so the test is too easy for it |
 | Models writing search rules for an open grid puzzle | 155 rules tested in the search loop, none kept |
 | Search without a model on that puzzle | Equal to the public leaderboard for one size (63 points, n = 33), one to three points short for 19 others |
-| Teams of small models | No advantage over one model in two small tasks |
+| Teams of mixed models | Beat a single 9B model on one of two small tasks, but not shown to beat their strongest member |
 
 ## Check it yourself
 

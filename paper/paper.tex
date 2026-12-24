@@ -16,7 +16,7 @@
 
 \begin{abstract}
 \noindent
-Small open language models run on a laptop but are weak at maths and science, and it is not obvious which cheap steps make them better. This is a case study of what one student could show with a laptop, a balance of Colab units and Kaggle's weekly GPU allowance. The rules for keeping the 2B models and for the final exam were fixed before their scores were seen, and changes are reported with paired ranges over questions. Three things helped. Giving an untrained 2B model more room to answer (16,384 tokens instead of 4,096) added 14.8 points on a science set and 11.9 on unseen maths. Weighting votes with a small trained judge added 6.3 points over a plain vote on harder maths and science questions. Training the 2B model on 633 pairs of its own right and wrong answers added 4.4 points on harder maths and science, and 2.5 points \rg{+0.5}{+4.4} on a 998-question exam that was used once; a matched control trained on only the right half of the same pairs showed no gain on the harder and science questions (it did not take the exam). The trained model pays for this with answers 1.5 to 2.1 times as long and many more unfinished ones. Most other things did not work or could not be shown: training on outside reference solutions, more self-made data, the same recipe on a second model family, model-written search rules for an open grid problem, and teams of mixed models. No public record was beaten. We release the graded results, the exact point sets and a script that recomputes the main numbers.
+Small open language models run on a laptop but are weak at maths and science, and it is not obvious which cheap steps make them better. This is a case study of what one student could show with a laptop, a balance of Colab units and Kaggle's weekly GPU allowance. The rules for keeping the 2B models and for the final exam were fixed before their scores were seen, and changes are reported with paired ranges over questions. Three things helped. Giving an untrained 2B model more room to answer (16,384 tokens instead of 4,096) added 14.8 points on a science set and 11.9 on unseen maths. Weighting votes with a small trained judge added 6.3 points over a plain vote on harder maths and science questions. Training the 2B model on 633 pairs of its own right and wrong answers added 4.4 points on harder maths and science, and 2.5 points \rg{+0.5}{+4.4} on a 998-question exam that was used once; a matched control trained on only the right half of the same pairs showed no gain on the harder and science questions (it did not take the exam). The trained model pays for this with answers 1.5 to 2.1 times as long and many more unfinished ones. Most other things did not work or could not be shown: training on outside reference solutions, more self-made data, the same recipe on a second model family, model-written search rules for an open grid problem, and a gain from mixed teams over their strongest member. No public record was beaten. Appendices give every experiment, including the failed ones, and the reading behind the plans. We release the graded results, the exact point sets and a script that recomputes the main numbers.
 \end{abstract}
 
 \section{Introduction}
@@ -48,7 +48,7 @@ The contribution is a record, not a new method:
 We did not find a study with the same combination of steps, but our search was not exhaustive, and each step on its own is known. A recent one-GPU study of self-training on verified answers reaches a similarly sober conclusion in a synthetic domain~\cite{strozzi2026selftraining}.
 
 \section{Method}
-\paragraph{Models and hardware.} The trained models are Qwen3.5-0.8B and Qwen3.5-2B~\cite{qwen2026qwen35}, Nanbeige4.3-3B~\cite{nanbeige2026report} and SmolSwarm-9B~\cite{benallal2026smolswarm}. All work was done in December 2026 on one laptop (Apple M3 Pro), Colab GPUs (T4, L4, A100) paid from a balance of compute units, and Kaggle's free allowance of 30 GPU hours a week on two T4s.
+\paragraph{Models and hardware.} The trained models are Qwen3.5-0.8B and Qwen3.5-2B~\cite{qwen2026qwen35}, Nanbeige4.3-3B~\cite{nanbeige2026report} and SmolSwarm-9B~\cite{benallal2026smolswarm}. All work was done in December 2026 on one laptop (Apple M3 Pro), Colab GPUs (T4, L4, A100) paid from a balance of compute units, and Kaggle's free allowance of 30 GPU hours a week on two T4s. Appendix~\ref{app:how} describes how the work was organised, and Appendix~\ref{app:training} the training in detail.
 
 \paragraph{Test sets.} Table~\ref{tab:sets} lists them. Every training question was checked against all test sets by identity, exact text, any shared run of 13 words, and a number-blind similarity limit of 0.70. The brand-new and harder sets were written for this project by an AI model, recomputed in code and solved blind by a second model; items that did not agree were dropped. For the science set we kept the 618 of 710 questions whose stored answer a blind solver reproduced.
 
@@ -69,9 +69,9 @@ Final exam & 998 & 2 & 500 word problems, 498 competition maths & 0.5\% \\
 \label{tab:sets}
 \end{table}
 
-\paragraph{Scoring.} Unless stated, answers were sampled at temperature 0.8, top-$p$ 0.95 and top-$k$ 50 with one engine per comparison. A question's score is the mean over its answers. Changes are paired by question, and ranges come from resampling whole questions within each set 20,000 times. Ranges are 95\% unless we say 98.3\%, which we used for the three training arms that were compared at once. We report single answers; votes appear only in the section on the judge. All tables use the last, corrected version of our answer reader. An unfinished answer counts as wrong.
+\paragraph{Scoring.} Unless stated, answers were sampled at temperature 0.8, top-$p$ 0.95 and top-$k$ 50 with one engine per comparison. A question's score is the mean over its answers. Changes are paired by question, and ranges come from resampling whole questions within each set 20,000 times. Ranges are 95\% unless we say 98.3\%, which we used for the three training arms that were compared at once. We report single answers; in the main text, votes appear only in the section on the judge. All tables in the main text use the last, corrected version of our answer reader. An unfinished answer counts as wrong.
 
-\paragraph{Training data.} The 0.8B model was trained in round one on about 1,070 of its own verified answers. For comparison it was also trained on 8,580 and on 19,785 checked reference solutions written by others. For the 2B model we drew 12,000 answers to 3,000 practice questions (56\% right). Gemini Helium and GPT-6.2 Sol solved the doubtful questions without seeing the key, and 350 questions whose key was not confirmed were dropped. From these answers we built four arms, all starting from the untrained 2B:
+\paragraph{Training data.} The 0.8B model was trained in round one on about 1,070 of its own verified answers. For comparison it was also trained on 8,580 and on 19,785 checked reference solutions from public datasets. For the 2B model we drew 12,000 answers to 3,000 practice questions (56\% right). Gemini Helium and GPT-6.2 Sol solved the doubtful questions without seeing the key, and 350 questions whose key was not confirmed were dropped. From these answers we built four arms, all starting from the untrained 2B:
 \begin{itemize}\setlength\itemsep{1pt}
 \item \textbf{S2}: 2,700 of its own right answers (338 steps);
 \item \textbf{P2}: 633 pairs of one right and one wrong answer to the same question, chosen close in length (the longer at most 1.5 times the shorter; 80 steps);
@@ -89,7 +89,7 @@ where $\pi_0$ is the untrained model, $\beta=0.1$, $\lambda=1$, the learning rat
 
 \paragraph{Judged votes.} The judge gives each answer a probability of being right. Answers with the same value add up their probabilities and the largest total wins. The baseline is the plain majority vote; equal top values share the credit.
 
-\paragraph{An open problem.} To test discovery we used a public puzzle: place as many points as possible on an $n\times n$ grid with no four on a line or circle~\cite{minmaxarena2026nofour}. A model writes a short scoring rule, compiled code runs the search with it, and an exact checker counts the points. The bar to beat is the same search with a hand-written rule and no model.
+\paragraph{An open problem.} To test discovery we used a public puzzle: place as many points as possible on an $n\times n$ grid with no four on a line or circle~\cite{minmaxarena2026nofour}. A model writes a short scoring rule, compiled code runs the search with it, and an exact checker counts the points (Appendix~\ref{app:search}). The bar to beat is the same search with a hand-written rule and no model.
 
 \section{Results}
 Figure~\ref{fig:changes} shows the main comparisons.
@@ -206,7 +206,7 @@ All & 1,454 & 58.5 & 59.8 & $+1.2$ \rg{-1.1}{+3.6} & 168 / 150 \\
 \label{fig:records}
 \end{figure}
 
-\paragraph{Teams of models.} In two small early tasks with three seeds each, teams of small models gave no advantage over a single model that we could show. A first result in favour of mixed teams came largely from a fault in the prompt, which made the large local model write invalid output; it disappeared when the prompt was fixed.
+\paragraph{Teams of models.} In two small early tasks with three seeds each, teams of mixed sizes beat a single 9B model on one task, but we could not show that they beat the strongest model in them when it gets all the attempts. A first result in favour of mixed teams came largely from a fault in the prompt, which made the large local model write invalid output; it disappeared when the prompt was fixed (Appendix~\ref{app:teams}).
 
 \subsection{Mistakes in measurement}
 Some of these would have changed a conclusion if we had not found them.
@@ -233,11 +233,300 @@ Some of these would have changed a conclusion if we had not found them.
 The author is a student who worked alone with AI tools. AI models were used to plan experiments, write and review code, review the statistics, write two test sets and some search rules, solve questions blind to check answer keys, and help write this paper; the PaperOrchestra instructions~\cite{song2026paperorchestra} were used for its structure. Gemini Helium and GPT-6.2 Sol solved doubtful practice questions without seeing the key, and this decided which questions were used for the 2B arms and the judge, whose pairs were also used for Nanbeige and SmolSwarm. The training answers were written by the Qwen models themselves (0.8B for its own arms, the untrained 2B for the 2B arms), except for the reference-solution arms. The ``independent recheck'' was done by a different AI model from the one that wrote the original scoring code, not by a second person. No AI system is an author, and the author is responsible for the content. This paper has not been peer reviewed.
 
 \section{Conclusion}
-For a small model on a small budget, the cheapest steps came first: let it finish, then let it vote with a judge. Training helped when the data was the model's own: right answers were enough for the 0.8B, but on the 2B only pairs that included its mistakes passed. The gain that survived a once-only exam was 2.5 points, at the price of longer answers. Outside solutions, a second model family and teams gave no gain we can show, and more data of the same kind gave little. The next steps are a repeat on Nanbeige's harder set, a test hard enough for a 9B model, pair training that does not lengthen answers, and training models on verified search rules, which is where an untrained model already improves weak starting points.
+For a small model on a small budget, the cheapest steps came first: let it finish, then let it vote with a judge. Training helped when the data was the model's own: right answers were enough for the 0.8B, but on the 2B only pairs that included its mistakes passed. The gain that survived a once-only exam was 2.5 points, at the price of longer answers. Outside solutions, a second model family gave no gain we can show, nor did teams over their strongest member, and more data of the same kind gave little. The next steps are a repeat on Nanbeige's harder set, a test hard enough for a 9B model, pair training that does not lengthen answers, and training models on verified search rules, which is where an untrained model already improves weak starting points.
 
 \section*{Data and code}
 The repository \url{https://github.com/Ps23102004/small-models-on-a-laptop} holds one line per graded answer (52,574 answers, without question text), the judge's votes, the point sets for grid sizes 31 to 50, the pair trainer, and a script that recomputes the main numbers and checks every point set. The two new test sets are not published, so that they stay unseen. Trained weights are not released.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
+\clearpage
+\appendix
+\section*{Appendices}
+\noindent The main text gives the results we rest our claims on. The appendices record the rest: how each step was done, the experiments that failed or were superseded, and the reading that shaped the work. Unless a table says otherwise, numbers here use the same scoring as the main text. Results marked \emph{first reader} were graded with the first version of our answer reader and may overstate gains over the untrained 0.8B model by up to about 1.1 points.
+
+\section{How the work was organised}
+\label{app:how}
+\paragraph{Order of the work.} All dates are in December 2026. The project began on 19 December with teams of small models (Appendix~\ref{app:teams}). Teams gave no clear gain over their strongest member, so on 20 December we turned to making single small models better. The first self-training round ran on the 0.8B model. Reference solutions, a second round and the judge followed on 21 and 22 December. The 2B round and the final exam were done on 22 December, the search harness on 22 and 23 December, and the Nanbeige and SmolSwarm runs on 23 December.
+
+\paragraph{Working rules.} Each training decision had a written keep-or-drop rule before its scores existed; exploratory runs did not. The builder of a piece of code never reviewed it. The main training decisions were rechecked with separately written code. Some other numbers were not, among them the search-rule counts, the rule-writing pilot and the judge's gain on the pair-trained model. A run log recorded each change, what it was meant to fix and what it did; the idea of keeping such a log comes from work on self-improving harnesses~\cite{a2611_18856}. Superseded and voided results were kept in the log and are listed here.
+
+\paragraph{Why these models.} The 0.8B model was chosen because a training loop is cheap to test on it. The 2B model replaced it when, untrained, it beat the round-one 0.8B by 19 to 30 points (Table~\ref{tab:size}). Nanbeige 3B and SmolSwarm 9B were chosen to see whether the recipe carries over to another family and to a stronger model. SmolSwarm has the added interest that its makers trained it on its own successful team work~\cite{benallal2026smolswarm}. For the search task we also ran LFM3-1.7B\footnote{\url{https://huggingface.co/LiquidAI/LFM3-1.7B}} and MiniCPM5-15B-A2.5B~\cite{openbmb2026minicpm5}, both untrained. We also looked at Dory~2.0, a looped 4B model (the paper we cite describes version 1.0~\cite{a2611_03998}), and at training recipes for looped models~\cite{a2610_00673}; no result we rely on comes from them.
+
+\paragraph{Software.} Training used Transformers~\cite{a1910_03771} and PEFT 0.22.0 (Transformers 5.24.1 on Colab, 5.25.1 on Kaggle for Nanbeige and SmolSwarm). Scoring used vLLM~\cite{a2309_06180} 0.35.0. The grader exists twice, in Rust and in Python; the two gave the same grade on 7,272 early answers and on all 16,000 practice answers of round two. Local runs used llama.cpp at first and an MLX server later. The search and its checker are written in Rust.
+
+\section{Training details}
+\label{app:training}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Arm & Rows & Epochs & Steps & Rate & Dropout & Loss \\
+\midrule
+0.8B round one & about 1,070 & 2 & & $10^{-4}$ & 0.05 & likelihood \\
+0.8B reference solutions & 8,580 & 1 & 526 & $10^{-4}$ & 0 & likelihood \\
+0.8B reference solutions & 19,785 & 1 & 1,212 & $10^{-4}$ & 0 & likelihood \\
+0.8B round two & 5,278 & 2 & 660 & $10^{-4}$ & 0.05 & likelihood \\
+0.8B two controls, each & 1,070 & 2 & 134 & $10^{-4}$ & 0.05 & likelihood \\
+0.8B judge & 12,276 & 2 & 1,536 & $10^{-4}$ & 0.05 & likelihood of the verdict \\
+2B S2, own right answers & 2,700 & 2 & 338 & $10^{-4}$ & 0.05 & likelihood \\
+2B P2, pairs & 633 & 1 & 80 & $5\times10^{-5}$ & 0 & preference + likelihood \\
+2B M2, right half & 633 & 1 & 80 & $5\times10^{-5}$ & 0 & likelihood \\
+2B J2, judge & 3,270 & 1 & 205 & $10^{-4}$ & 0.05 & likelihood of the verdict \\
+Nanbeige 3B, pairs & 537 & 1 & 68 & $5\times10^{-5}$ & 0 & preference + likelihood \\
+SmolSwarm 9B, pairs & 535 & 1 & 67 & $5\times10^{-5}$ & 0 & preference + likelihood \\
+\bottomrule
+\end{tabular}
+\caption{Training arms, read from the saved run files. All are LoRA adapters of rank 16 with alpha 32. Likelihood arms used batches of 16, pair arms 8 pairs a step. The two reference arms held out 2\% of their rows for validation and trained on 8,408 and 19,389. The step count of the first round-one run was not saved with the others.}
+\label{tab:train}
+\end{table}
+
+\paragraph{Round one (0.8B).} The model answered 1,000 training questions four times each. For each question we kept at most two right answers: the two shortest different ones of at least 200 characters, or the longest if none was that long. For 339 questions no answer was right, so they taught nothing. The rest gave about 1,070 rows.
+
+\paragraph{Reference solutions.} The 8,580 rows were 3,024 GSM8K, 1,807 MATH and 3,749 \texttt{cn\_k12} (NuminaMath) training questions, with one short checked solution each. They were what remained of 35,392 candidates after filters for leaks and duplicates (28,266 left), sampling (12,069 sent to a hosted judge, 10,433 passed) and a last pass on wording and similarity. An audit of 30 rows found 8 weak or ambiguous and none with a wrong final answer. The GSM8K and MATH solutions came from OpenMathInstruct-2~\cite{a2410_01560}, whose solutions were written by a much larger model, and the \texttt{cn\_k12} ones from NuminaMath~1.5~\cite{numina2024}. We took the shortest solution for each question and none above 500 tokens. The authors of OpenMathInstruct-2 report that a strong teacher's solutions are better training data than a weak student's. Our result on the 0.8B model points the other way. Our choice of the shortest solutions may be part of the reason; we did not test that.
+
+\paragraph{Round two (0.8B).} The round-one model answered 4,000 new training questions four times (16,000 answers, 53.1\% right). Its own right answers, chosen by the same rule, gave 5,278 rows from 2,948 questions, and training started again from the untrained model. A first attempt was lost: a check on padding was too strict and stopped the chain, the idle machine was dropped and one finished adapter had not been downloaded. The rerun kept going past a failed step and downloaded each piece as it finished.
+
+\paragraph{The 2B round.} The pool held 4,000 practice questions: 2,400 university physics and chemistry questions from WebInstruct-verified~\cite{a2505_14652}, 1,100 from DeepMath-103K~\cite{a2504_11456} (difficulty 5 to 7) and 500 from the MATH training split. We dropped 958 candidates that were too close to a test question. The untrained 2B answered 3,000 of the 4,000 questions four times, with up to 16,384 tokens. Only clean answers were used for training: a readable final answer, no stray thinking tag, no repeat, not cut off, and at most 12,288 tokens with the prompt. Cut-off answers were left out, not called wrong. P2 took one pair per question that had both a right and a wrong clean answer: the two closest in length, and only if the longer was at most 1.5 times the shorter; the right answer was the longer one in 54\% of pairs.
+
+\paragraph{Doubtful answer keys.} In 59 of the first 611 web questions at least three of four answers agreed with each other and not with the key, and some of those keys were plainly wrong. A question was therefore used only if the 2B matched the key at least three times in four, or if a second model, solving it without the key, matched it within 2\%. Of 1,496 doubtful questions 350 were dropped. The second model was Gemini Helium until its weekly limit ran out, then GPT-6.2 Sol.
+
+\paragraph{Judges.} The judge reads the question and the full reply and gives the probability of the word that means ``right''. The 0.8B judge was trained for two epochs on 12,276 judgments of round-one practice answers from 3,482 questions. The 2B judge saw at most one right and one wrong answer per question for one epoch. Questions on which all four answers agreed on a value other than the key were left out.
+
+\section{More results on the 0.8B and 2B models}
+\label{app:more}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+0.8B model & Unseen maths & Brand-new & Science \\
+\midrule
+Untrained & 32.6 & 44.0 & 17.6 \\
+Reference solutions (8,580) & 29.8 & 30.9 & 12.9 \\
+Reference solutions (19,785) & 31.6 & 30.8 & 13.6 \\
+Round one (about 1,070 own answers) & 39.4 & 53.9 & 22.9 \\
+Round two (5,278 own answers) & 42.1 & 53.9 & 24.1 \\
+Control: round one's rows, round two's trainer & 40.3 & 51.0 & not run \\
+Control: 1,070 rows from round two's answers & 42.8 & 52.3 & not run \\
+\bottomrule
+\end{tabular}
+\caption{All 0.8B arms, single answer, percent right, corrected reader, limit 4,096 tokens.}
+\label{tab:r2}
+\end{table}
+
+\paragraph{Model size.} Table~\ref{tab:size} is the reason for moving to the 2B model.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Single answer / vote & Unseen maths & Brand-new & Science \\
+\midrule
+0.8B untrained & 32.0 / 43.4 & 42.9 / 56.6 & 16.9 / 21.0 \\
+0.8B round one & 39.3 / 51.2 & 53.9 / 63.3 & 22.1 / 24.3 \\
+2B untrained & 65.6 / 76.2 & 83.6 / 93.3 & 41.3 / 47.7 \\
+\midrule
+2B untrained $-$ 0.8B round one & $+26.2$ \rg{+23.1}{+29.6} & $+29.7$ \rg{+24.9}{+34.5} & $+19.3$ \rg{+16.2}{+22.4} \\
+\bottomrule
+\end{tabular}
+\caption{Untrained and trained models at a 4,096-token limit, first reader. Votes are over 4 answers (science 2). The last row compares single answers.}
+\label{tab:size}
+\end{table}
+
+\paragraph{Votes on the pair-trained model.} With a plain vote of four answers, the untrained 2B and P2 reached 69.3\% and 85.3\% on the harder set, 86.6\% and 90.2\% on unseen maths, and 94.0\% and 96.1\% on brand-new questions. This was not part of the rule and was not rechecked.
+
+\paragraph{P2 by set.} With 95\% ranges, P2 minus untrained was +6.1 \rg{+1.9}{+10.3} on the harder set, +3.7 \rg{+0.8}{+6.6} on science, +2.6 \rg{+0.4}{+4.8} on unseen maths and +3.0 \rg{+0.1}{+5.8} on brand-new questions.
+
+\paragraph{Run-to-run noise.} In the 32,768-token run, 352 of P2's answers had already finished at the lower limit. Of these, 300 were right the first time and 273 the second time, although nothing that mattered to them had changed. In the first test of the answer limit, 22\% (science) and 9\% (maths) of answers that had finished before changed grade. Only differences over whole sets are fair.
+
+\paragraph{Judges for the 0.8B model.} Table~\ref{tab:judges} compares our local judge with Jev, a hosted commercial judge from TypeSafe. On 1,360 held-out answers the local judge ranked a right answer above a wrong one 90\% of the time, against 60\% before training. On brand-new questions its gain for round one was +7.1 \rg{+3.3}{+11.1}, but trained minus untrained judge was only +4.4 \rg{0.0}{+8.9}. It gave about half of the hosted judge's gain. The 0.8B judge did not help the 2B model on brand-new questions (+0.2), which is why the 2B got its own.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Answers from & Judge & Unseen maths & Brand-new & Science \\
+\midrule
+0.8B untrained & local 0.8B & $+5.1$ & $+7.5$ & $+3.1$ \\
+0.8B round one & local 0.8B & $+4.3$ & $+7.1$ & $+4.2$ \\
+0.8B round two & local 0.8B & $+3.4$ & $+7.3$ & $+2.8$ \\
+0.8B untrained & hosted & $+9.9$ & $+15.4$ & not run \\
+0.8B round one & hosted & $+9.3$ & $+14.0$ & not run \\
+\bottomrule
+\end{tabular}
+\caption{Points added by a judge-weighted vote over the plain vote, over all questions, first reader.}
+\label{tab:judges}
+\end{table}
+
+\paragraph{Judges for the 2B model.} Table~\ref{tab:judge2b} gives the full result behind the +6.3 points in the main text. On 268 practice questions held out of all training the gain was +3.8 \rg{+1.4}{+6.2}. Nine ways of turning the judge's probability into a vote were compared on those questions only, and none beat the simple sum.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Set & Plain vote & Untrained judge & Trained judge & Trained $-$ plain \\
+\midrule
+Harder (4 answers) & 69.3 & 68.7 & 73.3 & $+4.0$ \rg{+1.0}{+7.2} \\
+Science (2 answers) & 59.2 & 62.9 & 66.3 & $+7.1$ \rg{+5.3}{+9.1} \\
+Unseen maths (4) & 86.6 & 87.5 & 88.6 & $+2.1$ \rg{+0.8}{+3.5} \\
+Brand-new (4) & 94.0 & 95.1 & 94.6 & $+0.5$ \rg{-1.0}{+2.1} \\
+\bottomrule
+\end{tabular}
+\caption{The 2B judge on the untrained 2B model's answers, percent right.}
+\label{tab:judge2b}
+\end{table}
+
+\paragraph{Nanbeige by subject.} On the harder set the change was 24 to 27 of 80 in chemistry, thermodynamics and statistics, 30 to 40 of 74 in maths, and 18 to 26 of 79 in physics. A second round of answers was lost to a time limit after 4.6 GPU hours.
+
+\paragraph{SmolSwarm.} Of the 633 pairs 535 fitted within 8,192 tokens. Training took 13,752 seconds on two T4s. The scoring run stopped at Kaggle's session limit: the untrained model had finished all 1,454 questions, the trained one 111. Short answers finish first, so those 111 are not compared.
+
+\section{Small experiments and dead ends}
+\label{app:dead}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Sampling settings.} An early sweep on 200 questions used a fixed time limit (Table~\ref{tab:sweep}). The clock decided many of these scores, so no setting was chosen from it.
+\item \textbf{Thinking mode.} On the first 48 questions, 47 answers of the untrained 0.8B in thinking mode did not finish within 4,096 tokens.
+\item \textbf{A calculator tool} made a small untrained Gemma model (E2B) 6.8 points worse.
+\item \textbf{An arithmetic checker without a model} changed voting by $-0.6$ to $+0.2$ points on 1,000 questions.
+\item \textbf{A judge as data filter.} The hosted judge caught 61 of 100 planted arithmetic errors and wrongly flagged 5 of 209 good solutions, but it caught none of 9 wrong final answers. The comparison with the known answer therefore stayed the gate.
+\item \textbf{Fast kernels.} When two engines gave different scores we compared nine setups with an exact 32-bit reference. They agreed on 99.3\% to 99.5\% of next tokens. Over a reply of several hundred tokens, that is enough to send many answers down another path.
+\end{itemize}
+
+\begin{table}[h]
+\centering\small
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+0.8B model & Right of 200 & Word problems (60) & Competition maths (140) & Stopped by clock \\
+\midrule
+Untrained, greedy & 72 & 36 & 36 & 58 \\
+Untrained, model-card sampling & 35 & 20 & 15 & 126 \\
+Untrained, thinking & 2 & 2 & 0 & 197 \\
+Round one, greedy & 74 & 32 & 42 & 48 \\
+Round one, model-card sampling & 69 & 34 & 35 & 74 \\
+Round one, thinking & 16 & 14 & 2 & 184 \\
+\bottomrule
+\end{tabular}
+\caption{Early sweep of settings with a 600-second clock; one pass over 200 questions. Graded with an earlier reader. Superseded.}
+\label{tab:sweep}
+\end{table}
+
+\section{The search for point sets}
+\label{app:search}
+\paragraph{The problem.} The no-four-on-a-circle problem was studied by Thiele~\cite{thiele1995circle}. We use the version of the public leaderboard, which forbids lines as well as circles. Recent work treats the related no-$(k+1)$-in-line problem~\cite{ghosal2026noline} and an extensible version of the circle problem~\cite{a2609_20447}.
+
+\paragraph{The search.} A compiled program keeps a set of chosen points and a count of forbidden fours. If the count is zero, it adds the free point with the highest \texttt{add} score. If not, it swaps out the chosen point with the highest \texttt{remove} score, swaps in the best free point, and \texttt{accept} decides whether the swap stays. \texttt{kick} replaces several points at random when the search is stuck, and \texttt{restart} empties the board or returns to the best one. \texttt{symmetric} moves points in pairs under a half turn. We added this after seeing that from $n=22$ up nearly all public sets have that symmetry. A rule is one short expression for each of these six names, built from quantities such as the number of conflicts a point makes, its age and its position. A rule cannot run other code.
+
+\paragraph{Checking.} Each final set is recounted from its points alone with integers, by a checker outside the search. A second checker, written by a different model with a different method, agreed with it on 426 cases: 40 public sets, 160 altered sets, 200 random ones, 25 malformed ones and one with a false claimed score.
+
+\paragraph{Splits.} Sizes 12 to 20 were for development, 21 to 25 for our own choices, 26 to 30 for one confirmation, and 31 to 50 for the record search. The confirmation sizes have not been used, because no model-written rule got that far.
+
+\paragraph{First round.} Table~\ref{tab:rules} shows the six model arms of the first eight trials. Over all ten trials, which add Dory 4B and Muse Glimmer 30B, there were 155 tested rules. Besides these, 47 of 270 answers did not parse and 60 were repeats. 48 rules reached a longer test of 20 games. Changing numbers in rules by plain code kept 65 changes, but about 48 would be expected by luck. An arm of random edits made 519 edits and kept 6.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & Tested & Repeats & Invalid & Model rules kept & Number changes kept \\
+\midrule
+LFM3 1.7B & 6 & 0 & 8 & 0 & 6 \\
+Qwen3.5 2B & 10 & 25 & 17 & 0 & 6 \\
+P2 (our trained 2B) & 1 & 2 & 3 & 0 & 8 \\
+Nanbeige 3B & 32 & 29 & 10 & 0 & 8 \\
+SmolSwarm 9B & 93 & 2 & 9 & 0 & 7 \\
+MiniCPM5 15B & 8 & 1 & 0 & 0 & 11 \\
+\bottomrule
+\end{tabular}
+\caption{Search rules written by six models in the first eight trials, 45 minutes each. ``Number changes'' are made by code, not by the model.}
+\label{tab:rules}
+\end{table}
+
+\paragraph{Short searches mislead.} On 720 fresh short cases the best final rule beat the starting rule 134 to 38. With 200,000 steps the closest any final rule came to a gain was 76 to 68 on 144 cases, which is a coin flip. Over 32 rules, the rank agreement between 20,000 and 200,000 steps was 0.83, but only 0.53 among the 22 rules that were not badly broken. After this every game used 200,000 steps, and a rule had to pass a test of 20 games against its parent and then one of 40 fresh games against the best rule. Three more trials (SmolSwarm, Nanbeige and Qwen 2B) under these terms again kept no model-written rule. Two of the three were disturbed by low memory.
+
+\paragraph{Rule-writing pilot.} Models had written 324 different tested rules from only nine starting rules, and 2 of the 105 tested on long searches scored above their start, by at most 0.12 points. That is too little to learn from. We therefore made 24 varied starting rules and asked the untrained SmolSwarm for four answers to each (Table~\ref{tab:pilot}). An answer counted as better only if it won on fresh games that had no part in picking it (one-sided 5\% sign test). A frozen test of 120 starting rules, written by another AI model without sight of ours, is ready for the before-and-after comparison.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Starting rule & Answers & Proven better & Invalid & Worse & Unclear & Copy or repeat \\
+\midrule
+Close to the strong rule & 32 & 3 (9.4\%) & 8 & 7 & 9 & 5 \\
+Middle & 32 & 12 (37.5\%) & 11 & 5 & 1 & 3 \\
+Far & 32 & 18 (56.2\%) & 10 & 0 & 0 & 4 \\
+All & 96 & 33 (34.4\%) & 29 & 12 & 10 & 12 \\
+\bottomrule
+\end{tabular}
+\caption{Rule-writing pilot with an untrained SmolSwarm 9B.}
+\label{tab:pilot}
+\end{table}
+
+\paragraph{Record search.} Table~\ref{tab:grid} lists every size. The point sets are in the repository.
+
+\begin{table}[h]
+\centering\small\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrrrrrrrrr@{}}
+\toprule
+$n$ & 31 & 32 & 33 & 34 & 35 & 36 & 37 & 38 & 39 & 40 & 41 & 42 & 43 & 44 & 45 & 46 & 47 & 48 & 49 & 50 \\
+\midrule
+Ours & 58 & 60 & 63 & 63 & 65 & 66 & 69 & 70 & 72 & 74 & 76 & 76 & 78 & 81 & 82 & 84 & 85 & 87 & 89 & 90 \\
+Public & 60 & 61 & 63 & 65 & 67 & 68 & 71 & 72 & 74 & 76 & 77 & 78 & 81 & 82 & 84 & 86 & 88 & 89 & 91 & 92 \\
+\bottomrule
+\end{tabular}
+\caption{Largest point sets found without a model, and the public leaderboard on 22 December 2026.}
+\label{tab:grid}
+\end{table}
+
+\paragraph{The harness.} The program around the models keeps every rule, score, parent, random seed, error and token count in a database on disk. A run can be stopped at any point and goes on where it was. The model sees a short prompt: the problem, the rule language, the current best rule and the last lessons. The fixed first part is read once, and the model server's memory of it is kept on the SSD. In a separate test on 19 December, with prompts of 7,665 to 31,660 tokens and three models (2B, 9B and 35B), restoring that memory was 6.5 to 42 times faster than reading the prompt again, and the answers were the same in every run. Most of those rows are a single run.
+
+\section{Early team experiments}
+\label{app:teams}
+Both tasks had three seeds and 27 attempts per seed and arm. They were pilots to find faults, not tests of a hypothesis. The teams mixed a 2B, a 9B and a 35B open model (molmoweb2, SenseNova-Loop and Qwen4). The large hosted model was GPT-6.3 Astra. Models never wrote code that was run; they wrote settings or formulas that a trusted program checked.
+
+\paragraph{Task one: charges on a sphere.} Models chose a method and settings for finding the lowest energy of point charges on a sphere (Table~\ref{tab:teams}, top). One method, gradient descent, was far better than the others, so an arm did well if it found that method. The task could not test teamwork.
+
+\paragraph{Task two: spin glasses.} Models wrote four short formulas that steer a search on random $8\times8$ spin-glass grids: 16 grids for practice and 64 unseen ones for the score (Table~\ref{tab:teams}, bottom). With the first prompt, mixed teams that shared their best rule looked better than the 35B alone (0.034 against 0.110). A probe then showed that a line in our prompt used an arrow that the 35B copied as if it were syntax. With the prompt fixed, the 35B's invalid answers fell from 46 to 4 of 81 and it beat the mixed teams. In a mixed team the 35B also gets only a third of the attempts, so this does not show that teams are worse. Lessons or coaching from the hosted model made no difference we could show. A single 9B split into three sub-teams reached 0.048 with the first prompt and was not rerun; in the first run, a single 9B that kept one history reached 0.808.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Arm & Median gap, unseen cases & Attempts \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Task one, charges on a sphere}} \\
+Large hosted model alone & 0.000047 & 80 of 81 valid \\
+Single 9B & 0.000049 & 81 of 81 valid \\
+Teams with lessons from the hosted model & 0.000061 & 63 of 81 valid \\
+Teams without lessons & 0.000131 & 55 of 81 valid \\
+Random search & 0.000151 & 81 of 81 valid \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Task two, spin-glass grids (corrected prompt where rerun)}} \\
+Large hosted model alone & 0.0170 & 0 of 81 invalid \\
+Best hand-written rule & 0.0218 & \\
+Single 35B as three sub-teams, shared best & 0.0260 & 4 of 81 invalid \\
+Mixed teams, shared best & 0.0814 & 15 of 81 invalid \\
+Mixed teams, own best only & 0.0889 & 19 of 81 invalid \\
+Random formulas & 0.1300 & 0 of 81 invalid \\
+\bottomrule
+\end{tabular}
+\caption{Team pilots, three seeds each. The gap is the distance to the best known energy; lower is better.}
+\label{tab:teams}
+\end{table}
+
+\section{Reading that shaped the work}
+\label{app:reading}
+This is the literature we used when planning, beyond the related work in the main text. Many of these papers are recent preprints, and for most we read the abstract or part of the text, not all of it. We cite them for what they report; we did not repeat their experiments.
+
+\paragraph{Self-training.} Models can improve by training on their own confident answers without labels~\cite{a2210_11610}, and a recent study filters a model's own solutions with prompts instead of an answer key~\cite{a2605_26132}. Repeated reinforcement learning on 3B and 7B models can rise quickly and then collapse~\cite{a2606_21090}, so we planned to stop after two rounds without gain. LoRA learns less than full fine-tuning but forgets less~\cite{a2405_09673}. Wrong answers from smaller models can be better training pairs than a model's own~\cite{a2609_38987}; our Nanbeige and SmolSwarm pairs came from a smaller model, but we did not compare the two sources. Reinforcement learning with checkable rewards has been studied for small models with little data~\cite{a2604_18381} and pushed far on a 3B model~\cite{a2606_16140}. We have not tried it yet.
+
+\paragraph{Teachers.} In on-policy distillation, a teacher close to the student can be better than a stronger one~\cite{a2611_38593}, and scoring stored student answers often beats scoring live ones~\cite{a2610_11291}. A related method has a model learn from itself while it sees a reference solution~\cite{a2612_35406}. Tasks can also be rewritten to fit the level of the learner~\cite{a2612_21970}. These are candidates for a next round.
+
+\paragraph{Votes, checking and long answers.} Plain sampling and voting improves with more samples~\cite{a2402_05120}, and with a good verifier a small model can gain much from more computing~\cite{a2502_06703}. For very small models, majority voting can also turn right answers into wrong ones~\cite{a2611_11201}. Models are poor at correcting their own reasoning without outside feedback~\cite{a2310_01798}, and small ones need a strong verifier~\cite{a2404_17140}. This is why we trained a judge instead of asking the untrained model to check itself. Reasoning models can fall into loops, more so at low temperature~\cite{a2512_12895}.
+
+\paragraph{Search with models.} ThetaEvolve trains a single model during the search~\cite{a2511_23473}, Finch-style tuning trains models on past program edits~\cite{a2606_29082}, SwarmEvolve lets many cheap agents share hidden states~\cite{a2611_08483}, and LinCodeEvolve searches for better binary codes~\cite{a2609_37056}. Other recent systems add curiosity~\cite{a2610_04851}, train a small model that guides a larger one~\cite{a2610_06269}, or reuse ideas between programs~\cite{a2610_29303}. Several studies urge caution. Simple baselines match complex code evolution~\cite{a2602_16805}. Compared by tokens and not by tries, and with scorer exploits removed, evolution's lead over plain sampling mostly vanishes~\cite{a2610_23977}, and how a token budget is split matters~\cite{a2611_40326}. Model, method and budget have to be varied together to know which one counts~\cite{a2612_04951}. Keeping only the best program so far works well~\cite{a2609_25510,a2610_41157}. We therefore kept no archive of programs, counted tokens, and ran search without a model as the bar to beat. The Discovery Loop report of ten circle-packing records~\cite{a2609_05093} was a further reason to insist on that bar.
+
+\paragraph{Harnesses and teams.} Agents exploit weak scorers without being told to~\cite{a2609_28614}, so our checker sits outside the search and recounts from the raw object. Very small models tend to repeat a call they have just seen fail~\cite{a2608_23651}, so the lessons in our prompts describe what a change did. We did not follow this fully: when a rule does not parse, the retry shows the model its rejected text with the parser's error. On multi-hop reasoning tasks at equal thinking budgets, a single agent can match or beat several~\cite{a2604_02460}. Harness$^2$~\cite{a2610_14224} edits the files around a fixed model; we plan to try it and have no result yet. OpenFrontiers collects open problems and recently solved ones~\cite{a2610_37739}, which could serve as a later test.
+
+\section{What is still open}
+\label{app:open}
+At the time of writing the following are unfinished: the before-and-after test of SmolSwarm, a repeat of Nanbeige's harder set with new seeds, the scores of untrained models on the frozen 120-rule test, and any training on search rules. None of them is counted as a result in this paper.
 \end{document}
