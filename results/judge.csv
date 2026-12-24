@@ -1,0 +1,1455 @@
+set,question_number,plain_vote,untrained_judge,trained_judge,kind
+harder,1,0,0,0,tie
+harder,2,1,1,1,majority
+harder,3,0.25,0,0,tie
+harder,4,1,1,1,majority
+harder,5,1,1,1,majority
+harder,6,1,1,1,majority
+harder,7,0.5,1,1,tie
+harder,8,1,1,1,majority
+harder,9,0.5,1,0,tie
+harder,10,0.5,1,0,tie
+harder,11,1,1,1,majority
+harder,12,1,1,1,one value
+harder,13,0,0,0,tie
+harder,14,1,1,1,majority
+harder,15,0,0,0,majority
+harder,16,1,1,1,majority
+harder,17,0,0,0,tie
+harder,18,1,1,1,majority
+harder,19,0.5,1,1,tie
+harder,20,0.75,1,1,tie
+harder,21,0,0,0,majority
+harder,22,1,1,1,majority
+harder,23,0,0,0,tie
+harder,24,0.25,0,0,tie
+harder,25,1,1,1,one value
+harder,26,1,1,1,majority
+harder,27,0,0,0,majority
+harder,28,0,0,0,tie
+harder,29,1,1,1,majority
+harder,30,1,1,1,majority
+harder,31,0.25,0,0,tie
+harder,32,1,1,1,majority
+harder,33,0,0,0,majority
+harder,34,0,0,0,tie
+harder,35,0.25,0,0,tie
+harder,36,1,1,1,majority
+harder,37,0,0,0,majority
+harder,38,0.5,1,1,tie
+harder,39,1,1,1,majority
+harder,40,1,1,1,majority
+harder,41,1,1,1,majority
+harder,42,1,1,1,majority
+harder,43,1,1,1,tie
+harder,44,1,1,1,tie
+harder,45,1,1,1,majority
+harder,46,0.25,1,1,tie
+harder,47,1,1,1,one value
+harder,48,1,1,1,one value
+harder,49,1,1,1,majority
+harder,50,1,1,1,majority
+harder,51,1,1,1,one value
+harder,52,0,0,0,tie
+harder,53,1,1,1,majority
+harder,54,1,1,1,one value
+harder,55,1,1,1,majority
+harder,56,1,1,1,majority
+harder,57,1,1,1,one value
+harder,58,1,1,1,majority
+harder,59,1,1,1,one value
+harder,60,0.6667,1,1,tie
+harder,61,1,1,1,majority
+harder,62,0.5,0,1,tie
+harder,63,1,1,1,one value
+harder,64,0.5,0,0,tie
+harder,65,0.3333,0,1,tie
+harder,66,1,1,1,tie
+harder,67,1,1,1,tie
+harder,68,1,1,1,majority
+harder,69,0.25,0,0,tie
+harder,70,1,1,1,one value
+harder,71,1,1,1,majority
+harder,72,1,1,1,majority
+harder,73,1,1,1,tie
+harder,74,1,1,1,majority
+harder,75,0,0,0,tie
+harder,76,0.6667,1,1,tie
+harder,77,0,0,0,tie
+harder,78,1,1,1,one value
+harder,79,0.6667,0,0,tie
+harder,80,0.75,1,1,tie
+harder,81,1,1,1,majority
+harder,82,0,0,0,majority
+harder,83,1,1,1,one value
+harder,84,0,0,0,tie
+harder,85,0.25,0,0,tie
+harder,86,1,1,1,majority
+harder,87,0,0,0,majority
+harder,88,0.25,0,1,tie
+harder,89,0,0,0,majority
+harder,90,0,0,0,majority
+harder,91,1,1,1,majority
+harder,92,0,0,0,one value
+harder,93,0.25,0,0,tie
+harder,94,0,0,0,majority
+harder,95,1,1,1,majority
+harder,96,0.25,0,0,tie
+harder,97,0,0,0,tie
+harder,98,0,0,0,majority
+harder,99,0.5,1,0,tie
+harder,100,1,1,1,majority
+harder,101,1,1,1,majority
+harder,102,1,1,1,majority
+harder,103,1,1,1,majority
+harder,104,0,0,0,majority
+harder,105,1,1,1,majority
+harder,106,0.25,0,1,tie
+harder,107,1,1,1,majority
+harder,108,1,1,1,majority
+harder,109,1,1,1,tie
+harder,110,0.25,0,1,tie
+harder,111,0.5,0,0,tie
+harder,112,1,1,1,one value
+harder,113,1,1,1,majority
+harder,114,0.5,1,1,tie
+harder,115,1,1,1,one value
+harder,116,1,1,1,majority
+harder,117,1,1,1,one value
+harder,118,0.25,0,0.3333,tie
+harder,119,1,1,1,majority
+harder,120,0.25,0,1,tie
+harder,121,1,1,1,majority
+harder,122,0.25,0,0,tie
+harder,123,0,0,0,tie
+harder,124,1,1,1,majority
+harder,125,1,1,1,majority
+harder,126,0,0,0,tie
+harder,127,0,0,0,majority
+harder,128,0.25,0,0,tie
+harder,129,0.75,1,1,tie
+harder,130,0,0,0,tie
+harder,131,1,1,1,majority
+harder,132,0.5,1,0,tie
+harder,133,0.25,0,1,tie
+harder,134,1,1,1,majority
+harder,135,0.25,0,1,tie
+harder,136,0,0,0,tie
+harder,137,0,0,0,majority
+harder,138,1,1,1,one value
+harder,139,0.25,1,1,tie
+harder,140,0.6667,0,1,tie
+harder,141,1,1,1,majority
+harder,142,1,1,1,majority
+harder,143,1,1,1,majority
+harder,144,0.25,0,1,tie
+harder,145,1,1,1,majority
+harder,146,0,0,0,majority
+harder,147,1,1,1,majority
+harder,148,1,1,1,majority
+harder,149,1,1,1,majority
+harder,150,0.5,0,0.5,tie
+harder,151,1,1,1,majority
+harder,152,1,1,1,tie
+harder,153,0.25,0,0,tie
+harder,154,1,1,1,majority
+harder,155,1,1,1,majority
+harder,156,1,1,1,majority
+harder,157,0,0,0,tie
+harder,158,0,0,0,tie
+harder,159,1,1,1,one value
+harder,160,1,1,1,majority
+harder,161,0.25,0,1,tie
+harder,162,1,1,1,majority
+harder,163,1,1,1,one value
+harder,164,1,1,1,one value
+harder,165,1,1,1,majority
+harder,166,0,0,0,tie
+harder,167,1,1,1,majority
+harder,168,1,1,1,majority
+harder,169,1,1,1,one value
+harder,170,0.25,0,0,tie
+harder,171,0.25,0,1,tie
+harder,172,1,1,1,majority
+harder,173,1,1,1,one value
+harder,174,1,1,1,majority
+harder,175,1,1,1,one value
+harder,176,1,1,1,majority
+harder,177,1,1,1,majority
+harder,178,1,1,1,majority
+harder,179,1,1,1,majority
+harder,180,1,1,1,majority
+harder,181,1,1,1,one value
+harder,182,1,1,1,majority
+harder,183,0.25,0,0,tie
+harder,184,1,1,1,one value
+harder,185,1,1,1,majority
+harder,186,0.75,1,1,tie
+harder,187,1,1,1,majority
+harder,188,1,1,1,majority
+harder,189,1,1,1,majority
+harder,190,1,1,1,majority
+harder,191,1,1,1,one value
+harder,192,1,1,1,one value
+harder,193,1,1,1,majority
+harder,194,1,1,1,majority
+harder,195,1,1,1,majority
+harder,196,1,1,1,one value
+harder,197,1,1,1,one value
+harder,198,0.3333,0,0,tie
+harder,199,1,1,1,one value
+harder,200,0.25,0,1,tie
+harder,201,1,1,1,majority
+harder,202,0.25,1,0,tie
+harder,203,1,1,1,majority
+harder,204,1,1,1,majority
+harder,205,0.3333,1,1,tie
+harder,206,1,1,1,majority
+harder,207,1,1,1,majority
+harder,208,1,1,1,one value
+harder,209,1,1,1,one value
+harder,210,1,1,1,one value
+harder,211,1,1,1,majority
+harder,212,0,0,0,majority
+harder,213,1,1,1,majority
+harder,214,1,1,1,majority
+harder,215,0.25,1,1,tie
+harder,216,1,1,1,majority
+harder,217,0,0,0,tie
+harder,218,0,0,0,majority
+harder,219,1,1,1,one value
+harder,220,1,1,1,one value
+harder,221,0,0,0,tie
+harder,222,0,0,0,tie
+harder,223,1,1,1,majority
+harder,224,0.25,0,1,tie
+harder,225,1,1,1,one value
+harder,226,0.5,0,1,tie
+harder,227,1,1,1,one value
+harder,228,1,1,1,majority
+harder,229,1,1,1,one value
+harder,230,1,1,1,one value
+harder,231,1,1,1,one value
+harder,232,1,1,1,one value
+harder,233,1,1,1,one value
+science,1,0,0,0,tie
+science,2,1,1,1,one value
+science,3,0,0,0,tie
+science,4,1,1,1,one value
+science,5,0.5,1,1,tie
+science,6,0.5,1,1,tie
+science,7,1,1,1,one value
+science,8,0.5,1,1,tie
+science,9,0.5,0,1,tie
+science,10,0.5,1,1,tie
+science,11,0.5,1,1,tie
+science,12,0,0,0,tie
+science,13,0.5,1,1,tie
+science,14,1,1,1,one value
+science,15,0.5,0,1,tie
+science,16,0,0,0,one value
+science,17,0.5,1,1,tie
+science,18,1,1,1,one value
+science,19,0.5,0,1,tie
+science,20,1,1,1,one value
+science,21,1,1,1,one value
+science,22,1,1,1,one value
+science,23,1,1,1,one value
+science,24,0,0,0,tie
+science,25,0,0,0,one value
+science,26,0,0,0,one value
+science,27,1,1,1,tie
+science,28,0.5,1,1,tie
+science,29,0.5,1,1,tie
+science,30,0.5,1,1,tie
+science,31,1,1,1,one value
+science,32,0,0,0,one value
+science,33,1,1,1,tie
+science,34,0.5,1,1,tie
+science,35,1,1,1,one value
+science,36,0.5,1,1,tie
+science,37,0,0,0,tie
+science,38,0.5,0,0,tie
+science,39,0,0,0,tie
+science,40,0,0,0,one value
+science,41,1,1,1,one value
+science,42,0,0,0,one value
+science,43,0.5,0,0,tie
+science,44,1,1,1,one value
+science,45,1,1,1,one value
+science,46,0.5,1,1,tie
+science,47,0,0,0,tie
+science,48,0.5,0,0.5,tie
+science,49,0,0,0,tie
+science,50,1,1,1,tie
+science,51,0.5,0,1,tie
+science,52,1,1,1,tie
+science,53,0.5,1,1,tie
+science,54,0.5,1,1,tie
+science,55,1,1,1,tie
+science,56,0,0,0,one value
+science,57,0.5,1,1,tie
+science,58,1,1,1,one value
+science,59,1,1,1,tie
+science,60,0,0,0,tie
+science,61,1,1,1,one value
+science,62,1,1,1,tie
+science,63,0.5,1,1,tie
+science,64,0.5,0,1,tie
+science,65,0.5,1,1,tie
+science,66,1,1,1,one value
+science,67,0,0,0,one value
+science,68,1,1,1,one value
+science,69,0,0,0,one value
+science,70,0,0,0,one value
+science,71,0.5,1,1,tie
+science,72,1,1,1,one value
+science,73,1,1,1,one value
+science,74,1,1,1,tie
+science,75,0,0,0,tie
+science,76,1,1,1,one value
+science,77,1,1,1,tie
+science,78,0.5,1,0,tie
+science,79,1,1,1,one value
+science,80,1,1,1,tie
+science,81,1,1,1,one value
+science,82,0,0,0,tie
+science,83,1,1,1,one value
+science,84,0,0,0,tie
+science,85,0,0,0,one value
+science,86,0,0,0,one value
+science,87,0.5,0,1,tie
+science,88,1,1,1,tie
+science,89,0.5,1,0,tie
+science,90,0,0,0,one value
+science,91,0,0,0,tie
+science,92,0.5,0,0,tie
+science,93,0,0,0,tie
+science,94,0,0,0,one value
+science,95,0.5,1,0,tie
+science,96,0,0,0,tie
+science,97,1,1,1,one value
+science,98,0,0,0,one value
+science,99,1,1,1,tie
+science,100,1,1,1,one value
+science,101,1,1,1,tie
+science,102,0.5,1,1,tie
+science,103,1,1,1,one value
+science,104,0.5,0,1,tie
+science,105,0,0,0,tie
+science,106,0,0,0,tie
+science,107,0,0,0,one value
+science,108,0.5,1,0,tie
+science,109,1,1,1,one value
+science,110,1,1,1,tie
+science,111,0,0,0,tie
+science,112,0,0,0,one value
+science,113,1,1,1,one value
+science,114,0,0,0,one value
+science,115,1,1,1,one value
+science,116,1,1,1,one value
+science,117,1,1,1,tie
+science,118,0,0,0,tie
+science,119,0.5,0,1,tie
+science,120,0,0,0,one value
+science,121,0.5,1,1,tie
+science,122,0,0,0,tie
+science,123,0.5,1,0,tie
+science,124,0,0,0,tie
+science,125,1,1,1,one value
+science,126,1,1,1,one value
+science,127,1,1,1,one value
+science,128,1,1,1,tie
+science,129,1,1,1,tie
+science,130,1,1,1,tie
+science,131,0,0,0,tie
+science,132,0,0,0,one value
+science,133,1,1,1,one value
+science,134,0,0,0,one value
+science,135,0.5,0,0,tie
+science,136,0,0,0,tie
+science,137,1,1,1,one value
+science,138,1,1,1,one value
+science,139,0.5,1,1,tie
+science,140,0,0,0,tie
+science,141,1,1,1,tie
+science,142,0,0,0,tie
+science,143,1,1,1,one value
+science,144,0,0,0,tie
+science,145,0.5,1,1,tie
+science,146,0,0,0,tie
+science,147,0,0,0,tie
+science,148,1,1,1,tie
+science,149,1,1,1,tie
+science,150,0.5,0,0,tie
+science,151,0.5,1,1,tie
+science,152,1,1,1,tie
+science,153,0,0,0,tie
+science,154,1,1,1,one value
+science,155,0,0,0,tie
+science,156,1,1,1,one value
+science,157,0.5,1,1,tie
+science,158,0,0,0,tie
+science,159,0,0,0,tie
+science,160,0,0,0,one value
+science,161,0.5,0,1,tie
+science,162,1,1,1,one value
+science,163,0,0,0,tie
+science,164,0.5,1,1,tie
+science,165,0,0,0,tie
+science,166,0,0,0,tie
+science,167,0.5,1,0,tie
+science,168,1,1,1,tie
+science,169,0.5,0,1,tie
+science,170,0.5,1,1,tie
+science,171,0.5,0,0,tie
+science,172,0,0,0,tie
+science,173,0,0,0,tie
+science,174,0,0,0,tie
+science,175,0,0,0,one value
+science,176,0,0,0,tie
+science,177,1,1,1,tie
+science,178,0,0,0,one value
+science,179,1,1,1,one value
+science,180,1,1,1,one value
+science,181,1,1,1,one value
+science,182,0,0,0,one value
+science,183,0,0,0,one value
+science,184,0.5,1,1,tie
+science,185,0,0,0,one value
+science,186,0.5,0,0,tie
+science,187,1,1,1,one value
+science,188,0,0,0,tie
+science,189,1,1,1,one value
+science,190,1,1,1,tie
+science,191,0.5,0,1,tie
+science,192,1,1,1,one value
+science,193,1,1,1,one value
+science,194,1,1,1,one value
+science,195,1,1,1,one value
+science,196,1,1,1,one value
+science,197,1,1,1,one value
+science,198,0.5,1,1,tie
+science,199,1,1,1,one value
+science,200,1,1,1,one value
+science,201,1,1,1,one value
+science,202,0,0,0,tie
+science,203,1,1,1,tie
+science,204,1,1,1,one value
+science,205,0.5,0,1,tie
+science,206,1,1,1,tie
+science,207,1,1,1,one value
+science,208,1,1,1,one value
+science,209,0.5,1,1,tie
+science,210,1,1,1,one value
+science,211,0,0,0,one value
+science,212,1,1,1,one value
+science,213,1,1,1,one value
+science,214,1,1,1,one value
+science,215,0.5,1,0,tie
+science,216,0,0,0,one value
+science,217,0.5,1,0.5,tie
+science,218,1,1,1,tie
+science,219,0,0,0,tie
+science,220,0.5,0,0,tie
+science,221,0.5,0,1,tie
+science,222,0.5,0,0,tie
+science,223,0.5,1,0,tie
+science,224,1,1,1,tie
+science,225,1,1,1,tie
+science,226,0.5,1,1,tie
+science,227,0.5,1,1,tie
+science,228,0.5,1,1,tie
+science,229,0.5,1,0,tie
+science,230,1,1,1,one value
+science,231,1,1,1,one value
+science,232,1,1,1,one value
+science,233,0.5,0,1,tie
+science,234,1,1,1,tie
+science,235,1,1,1,one value
+science,236,1,1,1,tie
+science,237,1,1,1,one value
+science,238,0.5,0,0,tie
+science,239,0,0,0,tie
+science,240,0,0,0,tie
+science,241,1,1,1,tie
+science,242,1,1,1,one value
+science,243,0,0,0,one value
+science,244,1,1,1,one value
+science,245,1,1,1,one value
+science,246,1,1,1,one value
+science,247,1,1,1,one value
+science,248,1,1,1,tie
+science,249,1,1,1,one value
+science,250,0.5,1,1,tie
+science,251,1,1,1,one value
+science,252,1,1,1,one value
+science,253,0.5,1,1,tie
+science,254,1,1,1,one value
+science,255,1,1,1,one value
+science,256,0.5,0,1,tie
+science,257,0.5,1,1,tie
+science,258,1,1,1,one value
+science,259,1,1,1,one value
+science,260,0.5,1,1,tie
+science,261,0,0,0,tie
+science,262,0,0,0,one value
+science,263,0.5,1,1,tie
+science,264,0,0,0,one value
+science,265,1,1,1,one value
+science,266,1,1,1,one value
+science,267,0,0,0,tie
+science,268,0.5,0,1,tie
+science,269,0,0,0,one value
+science,270,0.5,1,1,tie
+science,271,0,0,0,one value
+science,272,0.5,1,1,tie
+science,273,1,1,1,one value
+science,274,0,0,0,one value
+science,275,0.5,1,1,tie
+science,276,0.5,0.5,1,tie
+science,277,0.5,1,1,tie
+science,278,1,1,1,one value
+science,279,0.5,0,0,tie
+science,280,0,0,0,tie
+science,281,1,1,1,tie
+science,282,1,1,1,one value
+science,283,0.5,1,1,tie
+science,284,1,1,1,one value
+science,285,1,1,1,one value
+science,286,0.5,0,0,tie
+science,287,0,0,0,tie
+science,288,0,0,0,one value
+science,289,0,0,0,one value
+science,290,0,0,0,tie
+science,291,1,1,1,one value
+science,292,1,1,1,one value
+science,293,1,1,1,one value
+science,294,0.5,0,0.5,tie
+science,295,0,0,0,tie
+science,296,0.5,0.5,1,tie
+science,297,0,0,0,tie
+science,298,0.5,0,1,tie
+science,299,0.5,1,1,tie
+science,300,1,1,1,one value
+science,301,0,0,0,tie
+science,302,0.5,1,1,tie
+science,303,0,0,0,one value
+science,304,0,0,0,tie
+science,305,1,1,1,one value
+science,306,0,0,0,tie
+science,307,1,1,1,one value
+science,308,0,0,0,tie
+science,309,1,1,1,tie
+science,310,1,1,1,tie
+science,311,0.5,0,1,tie
+science,312,0,0,0,tie
+science,313,0,0,0,tie
+science,314,1,1,1,one value
+science,315,1,1,1,one value
+science,316,0.5,0,1,tie
+science,317,1,1,1,tie
+science,318,0,0,0,tie
+science,319,0.5,0,0,tie
+science,320,1,1,1,one value
+science,321,1,1,1,one value
+science,322,0.5,0,0,tie
+science,323,0,0,0,tie
+science,324,1,1,1,one value
+science,325,0.5,1,1,tie
+science,326,1,1,1,one value
+science,327,1,1,1,one value
+science,328,0.5,1,1,tie
+science,329,1,1,1,one value
+science,330,1,1,1,one value
+science,331,1,1,1,one value
+science,332,1,1,1,one value
+science,333,0,0,0,tie
+science,334,0.5,1,1,tie
+science,335,1,1,1,one value
+science,336,0,0,0,tie
+science,337,1,1,1,tie
+science,338,0.5,0,1,tie
+science,339,1,1,1,tie
+science,340,0.5,0,1,tie
+science,341,0.5,1,1,tie
+science,342,1,1,1,one value
+science,343,1,1,1,one value
+science,344,1,1,1,tie
+science,345,0,0,0,one value
+science,346,1,1,1,one value
+science,347,0,0,0,tie
+science,348,0.5,1,1,tie
+science,349,0,0,0,tie
+science,350,0,0,0,tie
+science,351,1,1,1,one value
+science,352,1,1,1,one value
+science,353,1,1,1,one value
+science,354,0,0,0,tie
+science,355,1,1,1,one value
+science,356,0.5,0,1,tie
+science,357,0.5,0,1,tie
+science,358,1,1,1,one value
+science,359,0.5,0,1,tie
+science,360,0,0,0,tie
+science,361,1,1,1,one value
+science,362,1,1,1,tie
+science,363,1,1,1,one value
+science,364,1,1,1,one value
+science,365,0.5,0,1,tie
+science,366,1,1,1,one value
+science,367,0,0,0,tie
+science,368,1,1,1,one value
+science,369,0,0,0,one value
+science,370,0.5,1,1,tie
+science,371,1,1,1,one value
+science,372,0.5,1,1,tie
+science,373,0,0,0,tie
+science,374,1,1,1,one value
+science,375,1,1,1,one value
+science,376,1,1,1,one value
+science,377,1,1,1,one value
+science,378,0.5,1,1,tie
+science,379,0,0,0,one value
+science,380,1,1,1,one value
+science,381,1,1,1,one value
+science,382,0.5,1,1,tie
+science,383,1,1,1,one value
+science,384,0,0,0,tie
+science,385,1,1,1,one value
+science,386,0.5,0,1,tie
+science,387,1,1,1,one value
+science,388,1,1,1,one value
+science,389,1,1,1,tie
+science,390,1,1,1,one value
+science,391,0,0,0,one value
+science,392,0.5,0,0,tie
+science,393,1,1,1,one value
+science,394,1,1,1,one value
+science,395,1,1,1,one value
+science,396,1,1,1,one value
+science,397,0.5,1,1,tie
+science,398,0.5,1,0,tie
+science,399,1,1,1,one value
+science,400,0.5,1,0,tie
+science,401,0.5,1,1,tie
+science,402,0,0,0,tie
+science,403,1,1,1,one value
+science,404,0,0,0,tie
+science,405,1,1,1,one value
+science,406,0,0,0,tie
+science,407,1,1,1,one value
+science,408,1,1,1,one value
+science,409,0,0,0,tie
+science,410,0,0,0,tie
+science,411,0,0,0,one value
+science,412,1,1,1,one value
+science,413,1,1,1,one value
+science,414,0.5,1,1,tie
+science,415,1,1,1,one value
+science,416,1,1,1,one value
+science,417,1,1,1,one value
+science,418,0.5,1,1,tie
+science,419,0.5,0,1,tie
+science,420,0,0,0,tie
+science,421,1,1,1,tie
+science,422,1,1,1,one value
+science,423,1,1,1,one value
+science,424,1,1,1,one value
+science,425,1,1,1,one value
+science,426,1,1,1,one value
+science,427,1,1,1,tie
+science,428,0,0,0,one value
+science,429,1,1,1,one value
+science,430,0,0,0,one value
+science,431,0,0,0,tie
+science,432,0,0,0,tie
+science,433,1,1,1,tie
+science,434,0.5,0,0,tie
+science,435,0.5,1,0.5,tie
+science,436,0,0,0,tie
+science,437,1,1,1,one value
+science,438,0,0,0,one value
+science,439,1,1,1,tie
+science,440,1,1,1,one value
+science,441,1,1,1,one value
+science,442,0,0,0,one value
+science,443,0.5,1,1,tie
+science,444,1,1,1,one value
+science,445,1,1,1,one value
+science,446,0.5,1,1,tie
+science,447,0,0,0,one value
+science,448,1,1,1,one value
+science,449,0.5,0,1,tie
+science,450,1,1,1,one value
+science,451,0,0,0,tie
+science,452,0,0,0,tie
+science,453,0.5,1,1,tie
+science,454,1,1,1,one value
+science,455,0,0,0,tie
+science,456,1,1,1,one value
+science,457,0.5,1,1,tie
+science,458,1,1,1,one value
+science,459,1,1,1,one value
+science,460,0.5,0,1,tie
+science,461,1,1,1,tie
+science,462,0,0,0,tie
+science,463,0.5,1,1,tie
+science,464,0.5,0,1,tie
+science,465,1,1,1,one value
+science,466,1,1,1,tie
+science,467,0,0,0,tie
+science,468,1,1,1,one value
+science,469,0,0,0,tie
+science,470,1,1,1,one value
+science,471,0,0,0,one value
+science,472,1,1,1,one value
+science,473,1,1,1,one value
+science,474,1,1,1,one value
+science,475,1,1,1,one value
+science,476,0.5,1,1,tie
+science,477,0.5,0,1,tie
+science,478,1,1,1,one value
+science,479,0,0,0,tie
+science,480,1,1,1,tie
+science,481,0.5,1,1,tie
+science,482,1,1,1,tie
+science,483,0.5,1,1,tie
+science,484,0,0,0,tie
+science,485,1,1,1,tie
+science,486,1,1,1,one value
+science,487,0,0,0,tie
+science,488,1,1,1,tie
+science,489,0.5,1,1,tie
+science,490,1,1,1,one value
+science,491,0.5,1,1,tie
+science,492,0.5,1,1,tie
+science,493,1,1,1,one value
+science,494,0,0,0,tie
+science,495,0,0,0,tie
+science,496,1,1,1,tie
+science,497,0,0,0,one value
+science,498,0,0,0,one value
+science,499,0.5,0,0,tie
+science,500,1,1,1,one value
+science,501,1,1,1,one value
+science,502,1,1,1,one value
+science,503,1,1,1,one value
+science,504,0,0,0,tie
+science,505,1,1,1,one value
+science,506,0,0,0,tie
+science,507,1,1,1,one value
+science,508,1,1,1,one value
+science,509,0,0,0,tie
+science,510,0.5,1,1,tie
+science,511,0.5,1,1,tie
+science,512,1,1,1,one value
+science,513,0.5,1,1,tie
+science,514,1,1,1,one value
+science,515,0,0,0,tie
+science,516,0,0,0,one value
+science,517,1,1,1,one value
+science,518,0.5,0,1,tie
+science,519,1,1,1,one value
+science,520,1,1,1,one value
+science,521,1,1,1,one value
+science,522,0,0,0,tie
+science,523,0,0,0,tie
+science,524,1,1,1,one value
+science,525,1,1,1,one value
+science,526,1,1,1,one value
+science,527,0,0,0,one value
+science,528,0.5,0,0,tie
+science,529,0,0,0,tie
+science,530,0.5,0,1,tie
+science,531,1,1,1,one value
+science,532,0,0,0,tie
+science,533,0.5,0,1,tie
+science,534,1,1,1,one value
+science,535,1,1,1,one value
+science,536,0,0,0,one value
+science,537,0.5,1,1,tie
+science,538,1,1,1,one value
+science,539,0,0,0,tie
+science,540,1,1,1,one value
+science,541,0,0,0,tie
+science,542,1,1,1,tie
+science,543,0,0,0,tie
+science,544,0.5,1,1,tie
+science,545,0,0,0,one value
+science,546,0.5,1,1,tie
+science,547,1,1,1,one value
+science,548,1,1,1,one value
+science,549,1,1,1,tie
+science,550,0.5,1,1,tie
+science,551,1,1,1,one value
+science,552,1,1,1,one value
+science,553,1,1,1,one value
+science,554,0,0,0,tie
+science,555,1,1,1,one value
+science,556,1,1,1,one value
+science,557,0,0,0,tie
+science,558,1,1,1,one value
+science,559,0.5,1,1,tie
+science,560,0.5,0,0,tie
+science,561,1,1,1,one value
+science,562,0.5,1,0,tie
+science,563,0,0,0,tie
+science,564,0,0,0,tie
+science,565,0,0,0,one value
+science,566,0.5,1,1,tie
+science,567,1,1,1,one value
+science,568,1,1,1,one value
+science,569,0,0,0,tie
+science,570,1,1,1,one value
+science,571,1,1,1,one value
+science,572,0.5,1,1,tie
+science,573,1,1,1,one value
+science,574,0.5,1,0,tie
+science,575,1,1,1,one value
+science,576,1,1,1,one value
+science,577,0.5,1,1,tie
+science,578,0,0,0,one value
+science,579,1,1,1,one value
+science,580,1,1,1,one value
+science,581,1,1,1,one value
+science,582,1,1,1,one value
+science,583,1,1,1,tie
+science,584,0,0,0,one value
+science,585,0.5,0,1,tie
+science,586,1,1,1,one value
+science,587,1,1,1,one value
+science,588,0,0,0,tie
+science,589,1,1,1,tie
+science,590,1,1,1,one value
+science,591,1,1,1,tie
+science,592,1,1,1,one value
+science,593,1,1,1,one value
+science,594,1,1,1,one value
+science,595,0,0,0,tie
+science,596,0.5,1,0,tie
+science,597,1,1,1,one value
+science,598,0,0,0,tie
+science,599,0,0,0,one value
+science,600,0.5,0,1,tie
+science,601,0.5,1,1,tie
+science,602,0,0,0,one value
+science,603,0.5,1,1,tie
+science,604,0.5,1,1,tie
+science,605,0,0,0,tie
+science,606,1,1,1,one value
+science,607,1,1,1,tie
+science,608,1,1,1,tie
+science,609,1,1,1,one value
+science,610,0.5,1,1,tie
+science,611,0,0,0,one value
+science,612,0.5,1,1,tie
+science,613,1,1,1,one value
+science,614,0,0,0,tie
+science,615,0.5,1,0,tie
+science,616,1,1,1,one value
+science,617,1,1,1,one value
+science,618,0.5,1,0,tie
+unseen maths,1,1,1,1,one value
+unseen maths,2,1,1,1,one value
+unseen maths,3,1,1,1,one value
+unseen maths,4,1,1,1,one value
+unseen maths,5,1,1,1,one value
+unseen maths,6,1,1,1,majority
+unseen maths,7,1,1,1,one value
+unseen maths,8,1,1,1,one value
+unseen maths,9,1,1,1,one value
+unseen maths,10,1,1,1,one value
+unseen maths,11,1,1,1,one value
+unseen maths,12,1,1,1,majority
+unseen maths,13,1,1,1,one value
+unseen maths,14,1,1,1,one value
+unseen maths,15,1,1,1,one value
+unseen maths,16,1,1,1,majority
+unseen maths,17,1,1,1,one value
+unseen maths,18,1,1,1,one value
+unseen maths,19,1,1,1,one value
+unseen maths,20,1,1,1,one value
+unseen maths,21,1,1,1,one value
+unseen maths,22,1,1,1,one value
+unseen maths,23,1,1,1,one value
+unseen maths,24,1,1,1,one value
+unseen maths,25,1,1,1,one value
+unseen maths,26,1,1,1,one value
+unseen maths,27,1,1,1,one value
+unseen maths,28,1,1,1,one value
+unseen maths,29,1,1,1,one value
+unseen maths,30,1,1,1,one value
+unseen maths,31,1,1,1,one value
+unseen maths,32,0,0,0,tie
+unseen maths,33,1,1,1,one value
+unseen maths,34,1,1,1,one value
+unseen maths,35,1,1,1,majority
+unseen maths,36,1,1,1,one value
+unseen maths,37,1,1,1,one value
+unseen maths,38,1,1,1,one value
+unseen maths,39,1,1,1,majority
+unseen maths,40,1,1,1,one value
+unseen maths,41,1,1,1,majority
+unseen maths,42,1,1,1,majority
+unseen maths,43,1,1,1,one value
+unseen maths,44,1,1,1,one value
+unseen maths,45,1,1,1,one value
+unseen maths,46,0,0,0,tie
+unseen maths,47,1,1,1,one value
+unseen maths,48,0,0,0,majority
+unseen maths,49,0.25,0,1,tie
+unseen maths,50,1,1,1,one value
+unseen maths,51,1,1,1,majority
+unseen maths,52,1,1,1,majority
+unseen maths,53,1,1,1,majority
+unseen maths,54,1,1,1,majority
+unseen maths,55,1,1,1,one value
+unseen maths,56,1,1,1,one value
+unseen maths,57,1,1,1,majority
+unseen maths,58,1,1,1,majority
+unseen maths,59,1,1,1,one value
+unseen maths,60,1,1,1,one value
+unseen maths,61,1,1,1,one value
+unseen maths,62,0.25,1,0,tie
+unseen maths,63,0,0,0,majority
+unseen maths,64,1,1,1,one value
+unseen maths,65,0.25,0,0,tie
+unseen maths,66,1,1,1,majority
+unseen maths,67,1,1,1,majority
+unseen maths,68,0.5,1,1,tie
+unseen maths,69,1,1,1,majority
+unseen maths,70,1,1,1,one value
+unseen maths,71,1,1,1,one value
+unseen maths,72,1,1,1,majority
+unseen maths,73,1,1,1,one value
+unseen maths,74,1,1,1,one value
+unseen maths,75,1,1,1,one value
+unseen maths,76,1,1,1,majority
+unseen maths,77,0.3333,0,0,tie
+unseen maths,78,1,1,1,majority
+unseen maths,79,1,1,1,one value
+unseen maths,80,0.5,1,0,tie
+unseen maths,81,1,1,1,majority
+unseen maths,82,1,1,1,one value
+unseen maths,83,1,1,1,majority
+unseen maths,84,1,1,1,one value
+unseen maths,85,1,1,1,one value
+unseen maths,86,1,1,1,one value
+unseen maths,87,1,1,1,one value
+unseen maths,88,1,1,1,one value
+unseen maths,89,1,1,1,one value
+unseen maths,90,1,1,1,one value
+unseen maths,91,1,1,1,one value
+unseen maths,92,1,1,1,one value
+unseen maths,93,1,1,1,one value
+unseen maths,94,1,1,1,majority
+unseen maths,95,1,1,1,one value
+unseen maths,96,1,1,1,majority
+unseen maths,97,0.5,0,0,tie
+unseen maths,98,1,1,1,one value
+unseen maths,99,0,0,0,tie
+unseen maths,100,0.3333,0,1,tie
+unseen maths,101,1,1,1,one value
+unseen maths,102,1,1,1,majority
+unseen maths,103,1,1,1,majority
+unseen maths,104,1,1,1,one value
+unseen maths,105,1,1,1,one value
+unseen maths,106,1,1,1,majority
+unseen maths,107,1,1,1,majority
+unseen maths,108,1,1,1,one value
+unseen maths,109,1,1,1,one value
+unseen maths,110,1,1,1,one value
+unseen maths,111,1,1,1,one value
+unseen maths,112,1,1,1,one value
+unseen maths,113,0.5,0,1,tie
+unseen maths,114,1,1,1,one value
+unseen maths,115,1,1,1,one value
+unseen maths,116,1,1,1,one value
+unseen maths,117,1,1,1,one value
+unseen maths,118,0,0,0,tie
+unseen maths,119,1,1,1,one value
+unseen maths,120,1,1,1,majority
+unseen maths,121,1,1,1,majority
+unseen maths,122,1,1,1,majority
+unseen maths,123,1,1,1,majority
+unseen maths,124,1,1,1,one value
+unseen maths,125,0.5,1,1,tie
+unseen maths,126,1,1,1,majority
+unseen maths,127,1,1,1,majority
+unseen maths,128,1,1,1,majority
+unseen maths,129,1,1,1,one value
+unseen maths,130,1,1,1,majority
+unseen maths,131,1,1,1,one value
+unseen maths,132,1,1,1,one value
+unseen maths,133,1,1,1,majority
+unseen maths,134,1,1,1,majority
+unseen maths,135,1,1,1,one value
+unseen maths,136,1,1,1,one value
+unseen maths,137,1,1,1,one value
+unseen maths,138,1,1,1,one value
+unseen maths,139,1,1,1,majority
+unseen maths,140,1,1,1,one value
+unseen maths,141,1,1,1,majority
+unseen maths,142,1,1,1,one value
+unseen maths,143,1,1,1,one value
+unseen maths,144,1,1,1,majority
+unseen maths,145,1,1,1,one value
+unseen maths,146,1,1,1,one value
+unseen maths,147,1,1,1,majority
+unseen maths,148,1,1,1,one value
+unseen maths,149,1,1,1,one value
+unseen maths,150,0,0,0,majority
+unseen maths,151,1,1,1,one value
+unseen maths,152,1,1,1,majority
+unseen maths,153,1,1,1,majority
+unseen maths,154,1,1,1,one value
+unseen maths,155,1,1,1,one value
+unseen maths,156,1,1,1,one value
+unseen maths,157,1,1,1,one value
+unseen maths,158,0,0,0,majority
+unseen maths,159,1,1,1,one value
+unseen maths,160,1,1,1,one value
+unseen maths,161,1,1,1,one value
+unseen maths,162,1,1,1,one value
+unseen maths,163,1,1,1,one value
+unseen maths,164,1,1,1,one value
+unseen maths,165,1,1,1,one value
+unseen maths,166,1,1,1,majority
+unseen maths,167,1,1,1,one value
+unseen maths,168,0,0,0,majority
+unseen maths,169,0,0,0,majority
+unseen maths,170,1,1,1,one value
+unseen maths,171,1,1,1,one value
+unseen maths,172,1,1,1,majority
+unseen maths,173,1,1,1,one value
+unseen maths,174,1,1,1,one value
+unseen maths,175,1,1,1,one value
+unseen maths,176,1,1,1,one value
+unseen maths,177,1,1,1,one value
+unseen maths,178,1,1,1,majority
+unseen maths,179,1,1,1,one value
+unseen maths,180,1,1,1,one value
+unseen maths,181,1,1,1,one value
+unseen maths,182,1,1,1,one value
+unseen maths,183,1,1,1,one value
+unseen maths,184,1,1,1,one value
+unseen maths,185,1,1,1,one value
+unseen maths,186,1,1,1,majority
+unseen maths,187,1,1,1,one value
+unseen maths,188,1,1,1,one value
+unseen maths,189,1,1,1,majority
+unseen maths,190,1,1,1,majority
+unseen maths,191,0,0,0,one value
+unseen maths,192,1,1,1,one value
+unseen maths,193,1,1,1,one value
+unseen maths,194,1,1,1,one value
+unseen maths,195,1,1,1,one value
+unseen maths,196,1,1,1,majority
+unseen maths,197,1,1,1,one value
+unseen maths,198,1,1,1,one value
+unseen maths,199,1,1,1,one value
+unseen maths,200,1,1,1,one value
+unseen maths,201,1,1,1,one value
+unseen maths,202,1,1,1,one value
+unseen maths,203,1,1,1,one value
+unseen maths,204,1,1,1,one value
+unseen maths,205,1,1,1,one value
+unseen maths,206,0.5,1,1,tie
+unseen maths,207,1,1,1,one value
+unseen maths,208,1,1,1,one value
+unseen maths,209,1,1,1,one value
+unseen maths,210,1,1,1,one value
+unseen maths,211,1,1,1,majority
+unseen maths,212,1,1,1,one value
+unseen maths,213,1,1,1,one value
+unseen maths,214,1,1,1,one value
+unseen maths,215,0,0,0,majority
+unseen maths,216,0.5,1,1,tie
+unseen maths,217,1,1,1,one value
+unseen maths,218,1,1,1,one value
+unseen maths,219,1,1,1,one value
+unseen maths,220,0,0,0,majority
+unseen maths,221,0,0,0,tie
+unseen maths,222,1,1,1,one value
+unseen maths,223,0,0,0,majority
+unseen maths,224,1,1,1,one value
+unseen maths,225,1,1,1,one value
+unseen maths,226,1,1,1,one value
+unseen maths,227,1,1,1,one value
+unseen maths,228,0.5,0,1,tie
+unseen maths,229,1,1,1,majority
+unseen maths,230,1,1,1,one value
+unseen maths,231,1,1,1,majority
+unseen maths,232,0,0,0,majority
+unseen maths,233,1,1,1,one value
+unseen maths,234,1,1,1,one value
+unseen maths,235,1,1,1,majority
+unseen maths,236,1,1,1,one value
+unseen maths,237,0.25,1,1,tie
+unseen maths,238,1,1,1,majority
+unseen maths,239,0.5,1,1,tie
+unseen maths,240,1,1,1,majority
+unseen maths,241,1,1,1,one value
+unseen maths,242,1,1,1,one value
+unseen maths,243,0,0,0,tie
+unseen maths,244,1,1,1,majority
+unseen maths,245,1,1,1,majority
+unseen maths,246,1,1,1,one value
+unseen maths,247,1,1,1,majority
+unseen maths,248,1,1,1,one value
+unseen maths,249,1,1,1,majority
+unseen maths,250,1,1,1,one value
+unseen maths,251,1,1,1,one value
+unseen maths,252,1,1,1,majority
+unseen maths,253,0.25,0,0,tie
+unseen maths,254,1,1,1,one value
+unseen maths,255,1,1,1,majority
+unseen maths,256,1,1,1,one value
+unseen maths,257,1,1,1,majority
+unseen maths,258,0,0,0,majority
+unseen maths,259,1,1,1,majority
+unseen maths,260,0,0,0,tie
+unseen maths,261,1,1,1,majority
+unseen maths,262,0.5,1,1,tie
+unseen maths,263,1,1,1,majority
+unseen maths,264,1,1,1,one value
+unseen maths,265,0.25,0,1,tie
+unseen maths,266,0,0,0,majority
+unseen maths,267,0.5,1,1,tie
+unseen maths,268,1,1,1,one value
+unseen maths,269,0,0,0,majority
+unseen maths,270,1,1,1,majority
+unseen maths,271,0.3333,1,1,tie
+unseen maths,272,1,1,1,one value
+unseen maths,273,0.3333,1,0,tie
+unseen maths,274,0.5,1,1,tie
+unseen maths,275,1,1,1,one value
+unseen maths,276,0,0,0,tie
+unseen maths,277,0.3333,0,0,tie
+unseen maths,278,0,0,0,tie
+unseen maths,279,1,1,1,majority
+unseen maths,280,1,1,1,majority
+unseen maths,281,1,1,1,majority
+unseen maths,282,1,1,1,majority
+unseen maths,283,1,1,1,majority
+unseen maths,284,1,1,1,one value
+unseen maths,285,1,1,1,one value
+unseen maths,286,1,1,1,one value
+unseen maths,287,1,1,1,one value
+unseen maths,288,1,1,1,one value
+unseen maths,289,1,1,1,one value
+unseen maths,290,1,1,1,one value
+unseen maths,291,0,0,0,one value
+unseen maths,292,1,1,1,one value
+unseen maths,293,1,1,1,one value
+unseen maths,294,1,1,1,majority
+unseen maths,295,1,1,1,majority
+unseen maths,296,0.5,0,1,tie
+unseen maths,297,1,1,1,one value
+unseen maths,298,1,1,1,majority
+unseen maths,299,1,1,1,one value
+unseen maths,300,1,1,1,majority
+unseen maths,301,0,0,0,majority
+unseen maths,302,1,1,1,majority
+unseen maths,303,1,1,1,one value
+unseen maths,304,1,1,1,one value
+unseen maths,305,1,1,1,one value
+unseen maths,306,1,1,1,one value
+unseen maths,307,1,1,1,one value
+unseen maths,308,1,1,1,majority
+unseen maths,309,1,1,1,one value
+unseen maths,310,1,1,1,one value
+unseen maths,311,0.5,1,0.5,tie
+unseen maths,312,1,1,1,one value
+unseen maths,313,0.5,0,1,tie
+unseen maths,314,1,1,1,one value
+unseen maths,315,1,1,1,one value
+unseen maths,316,1,1,1,one value
+unseen maths,317,1,1,1,majority
+unseen maths,318,1,1,1,one value
+unseen maths,319,1,1,1,one value
+unseen maths,320,1,1,1,majority
+unseen maths,321,1,1,1,one value
+unseen maths,322,1,1,1,one value
+unseen maths,323,1,1,1,one value
+unseen maths,324,1,1,1,one value
+unseen maths,325,1,1,1,one value
+unseen maths,326,1,1,1,majority
+unseen maths,327,1,1,1,one value
+unseen maths,328,1,1,1,majority
+unseen maths,329,1,1,1,one value
+unseen maths,330,1,1,1,one value
+unseen maths,331,1,1,1,majority
+unseen maths,332,1,1,1,one value
+unseen maths,333,1,1,1,one value
+unseen maths,334,1,1,1,majority
+unseen maths,335,1,1,1,one value
+unseen maths,336,1,1,1,one value
+unseen maths,337,1,1,1,majority
+unseen maths,338,1,1,1,one value
+unseen maths,339,1,1,1,one value
+unseen maths,340,1,1,1,one value
+unseen maths,341,1,1,1,one value
+unseen maths,342,1,1,1,one value
+unseen maths,343,0,0,0,majority
+unseen maths,344,0,0,0,majority
+unseen maths,345,1,1,1,majority
+unseen maths,346,1,1,1,one value
+unseen maths,347,1,1,1,one value
+unseen maths,348,1,1,1,majority
+unseen maths,349,1,1,1,majority
+unseen maths,350,1,1,1,one value
+unseen maths,351,1,1,1,majority
+unseen maths,352,1,1,1,one value
+unseen maths,353,1,1,1,one value
+unseen maths,354,1,1,1,one value
+unseen maths,355,1,1,1,one value
+unseen maths,356,1,1,1,one value
+unseen maths,357,1,1,1,majority
+unseen maths,358,1,1,1,one value
+unseen maths,359,1,1,1,one value
+unseen maths,360,1,1,1,one value
+unseen maths,361,0,0,0,majority
+unseen maths,362,1,1,1,one value
+unseen maths,363,0.5,1,1,tie
+unseen maths,364,1,1,1,one value
+unseen maths,365,1,1,1,majority
+unseen maths,366,1,1,1,majority
+unseen maths,367,1,1,1,one value
+unseen maths,368,1,1,1,one value
+unseen maths,369,0.25,0,1,tie
+unseen maths,370,1,1,1,one value
+unseen maths,371,1,1,1,one value
+unseen maths,372,0,0,0,one value
+unseen maths,373,0,0,0,one value
+unseen maths,374,0.5,1,1,tie
+unseen maths,375,1,1,1,majority
+unseen maths,376,1,1,1,one value
+unseen maths,377,0,0,0,tie
+unseen maths,378,1,1,1,one value
+unseen maths,379,1,1,1,majority
+unseen maths,380,0,0,0,one value
+unseen maths,381,1,1,1,one value
+unseen maths,382,1,1,1,one value
+unseen maths,383,0.3333,0,0,tie
+unseen maths,384,0,0,0,tie
+unseen maths,385,1,1,1,one value
+unseen maths,386,0,0,0,majority
+unseen maths,387,1,1,1,one value
+unseen maths,388,1,1,1,one value
+unseen maths,389,1,1,1,one value
+unseen maths,390,1,1,1,majority
+unseen maths,391,1,1,1,majority
+unseen maths,392,1,1,1,one value
+unseen maths,393,1,1,1,majority
+unseen maths,394,1,1,1,one value
+unseen maths,395,0,0,0,tie
+unseen maths,396,1,1,1,majority
+unseen maths,397,1,1,1,one value
+unseen maths,398,1,1,1,one value
+unseen maths,399,1,1,1,majority
+unseen maths,400,0,0,0,tie
+brand-new,1,1,1,1,one value
+brand-new,2,1,1,1,one value
+brand-new,3,1,1,1,majority
+brand-new,4,1,1,1,one value
+brand-new,5,1,1,1,one value
+brand-new,6,1,1,1,one value
+brand-new,7,1,1,1,one value
+brand-new,8,1,1,1,one value
+brand-new,9,1,1,1,one value
+brand-new,10,1,1,1,one value
+brand-new,11,1,1,1,one value
+brand-new,12,0.5,1,1,tie
+brand-new,13,1,1,1,one value
+brand-new,14,1,1,1,one value
+brand-new,15,1,1,1,one value
+brand-new,16,1,1,1,one value
+brand-new,17,0,0,0,majority
+brand-new,18,1,1,1,one value
+brand-new,19,1,1,1,one value
+brand-new,20,1,1,1,one value
+brand-new,21,1,1,1,one value
+brand-new,22,0.3333,0,0,tie
+brand-new,23,1,1,1,majority
+brand-new,24,0,0,0,tie
+brand-new,25,1,1,1,one value
+brand-new,26,1,1,1,one value
+brand-new,27,0.5,1,1,tie
+brand-new,28,1,1,1,majority
+brand-new,29,1,1,1,one value
+brand-new,30,1,1,1,majority
+brand-new,31,1,1,1,one value
+brand-new,32,1,1,1,one value
+brand-new,33,1,1,1,one value
+brand-new,34,1,1,1,majority
+brand-new,35,1,1,1,one value
+brand-new,36,1,1,1,majority
+brand-new,37,1,1,1,one value
+brand-new,38,1,1,1,majority
+brand-new,39,1,1,1,majority
+brand-new,40,1,1,1,one value
+brand-new,41,1,1,1,one value
+brand-new,42,1,1,1,one value
+brand-new,43,1,1,1,majority
+brand-new,44,1,1,1,one value
+brand-new,45,1,1,1,one value
+brand-new,46,1,1,1,one value
+brand-new,47,1,1,1,one value
+brand-new,48,1,1,1,majority
+brand-new,49,1,1,1,one value
+brand-new,50,1,1,1,majority
+brand-new,51,1,1,1,majority
+brand-new,52,1,1,1,majority
+brand-new,53,0.3333,1,0,tie
+brand-new,54,1,1,1,majority
+brand-new,55,1,1,1,majority
+brand-new,56,1,1,1,one value
+brand-new,57,1,1,1,one value
+brand-new,58,1,1,1,one value
+brand-new,59,1,1,1,one value
+brand-new,60,1,1,1,one value
+brand-new,61,0.5,0,0,tie
+brand-new,62,1,1,1,one value
+brand-new,63,1,1,1,one value
+brand-new,64,1,1,1,one value
+brand-new,65,1,1,1,one value
+brand-new,66,1,1,1,majority
+brand-new,67,1,1,1,one value
+brand-new,68,1,1,1,one value
+brand-new,69,1,1,1,one value
+brand-new,70,1,1,1,one value
+brand-new,71,1,1,1,one value
+brand-new,72,1,1,1,one value
+brand-new,73,1,1,1,one value
+brand-new,74,1,1,1,one value
+brand-new,75,1,1,1,tie
+brand-new,76,1,1,1,one value
+brand-new,77,1,1,1,one value
+brand-new,78,1,1,1,one value
+brand-new,79,1,1,1,one value
+brand-new,80,1,1,1,one value
+brand-new,81,1,1,1,one value
+brand-new,82,1,1,1,majority
+brand-new,83,1,1,1,one value
+brand-new,84,1,1,1,one value
+brand-new,85,1,1,1,one value
+brand-new,86,1,1,1,one value
+brand-new,87,1,1,1,one value
+brand-new,88,1,1,1,tie
+brand-new,89,1,1,1,one value
+brand-new,90,1,1,1,one value
+brand-new,91,1,1,1,one value
+brand-new,92,1,1,1,tie
+brand-new,93,1,1,1,one value
+brand-new,94,1,1,1,one value
+brand-new,95,1,1,1,one value
+brand-new,96,1,1,1,majority
+brand-new,97,1,1,1,majority
+brand-new,98,1,1,1,one value
+brand-new,99,1,1,1,one value
+brand-new,100,1,1,1,one value
+brand-new,101,0.5,0,1,tie
+brand-new,102,1,1,1,one value
+brand-new,103,1,1,1,one value
+brand-new,104,1,1,1,majority
+brand-new,105,0,0,0,one value
+brand-new,106,1,1,1,one value
+brand-new,107,1,1,1,one value
+brand-new,108,1,1,1,one value
+brand-new,109,1,1,1,one value
+brand-new,110,1,1,1,majority
+brand-new,111,1,1,1,one value
+brand-new,112,1,1,1,one value
+brand-new,113,1,1,1,tie
+brand-new,114,1,1,1,majority
+brand-new,115,1,1,1,one value
+brand-new,116,1,1,1,one value
+brand-new,117,1,1,1,one value
+brand-new,118,1,1,1,majority
+brand-new,119,1,1,1,one value
+brand-new,120,1,1,1,one value
+brand-new,121,1,1,1,majority
+brand-new,122,1,1,1,majority
+brand-new,123,1,1,1,one value
+brand-new,124,1,1,1,one value
+brand-new,125,1,1,1,one value
+brand-new,126,0,0,0,tie
+brand-new,127,1,1,1,one value
+brand-new,128,1,1,1,majority
+brand-new,129,1,1,1,majority
+brand-new,130,0,0,0,majority
+brand-new,131,1,1,1,one value
+brand-new,132,1,1,1,majority
+brand-new,133,1,1,1,one value
+brand-new,134,1,1,1,one value
+brand-new,135,1,1,1,one value
+brand-new,136,1,1,1,one value
+brand-new,137,1,1,1,one value
+brand-new,138,1,1,1,tie
+brand-new,139,1,1,1,majority
+brand-new,140,1,1,1,one value
+brand-new,141,1,1,1,one value
+brand-new,142,1,1,1,majority
+brand-new,143,1,1,1,one value
+brand-new,144,0.5,1,1,tie
+brand-new,145,1,1,1,majority
+brand-new,146,1,1,1,majority
+brand-new,147,1,1,1,majority
+brand-new,148,1,1,1,one value
+brand-new,149,1,1,1,one value
+brand-new,150,1,1,1,majority
+brand-new,151,1,1,1,majority
+brand-new,152,1,1,1,one value
+brand-new,153,1,1,1,one value
+brand-new,154,0.5,0,0,tie
+brand-new,155,1,1,1,majority
+brand-new,156,1,1,1,one value
+brand-new,157,1,1,1,majority
+brand-new,158,1,1,1,one value
+brand-new,159,1,1,1,majority
+brand-new,160,1,1,1,majority
+brand-new,161,1,1,1,majority
+brand-new,162,1,1,1,majority
+brand-new,163,1,1,1,one value
+brand-new,164,1,1,1,one value
+brand-new,165,1,1,1,one value
+brand-new,166,1,1,1,majority
+brand-new,167,1,1,1,one value
+brand-new,168,1,1,1,one value
+brand-new,169,1,1,1,one value
+brand-new,170,1,1,1,one value
+brand-new,171,1,1,1,majority
+brand-new,172,1,1,1,one value
+brand-new,173,1,1,1,one value
+brand-new,174,1,1,1,one value
+brand-new,175,1,1,1,majority
+brand-new,176,1,1,1,majority
+brand-new,177,1,1,1,one value
+brand-new,178,0.5,1,0,tie
+brand-new,179,1,1,1,one value
+brand-new,180,1,1,1,majority
+brand-new,181,1,1,1,one value
+brand-new,182,1,1,1,majority
+brand-new,183,1,1,1,one value
+brand-new,184,1,1,1,majority
+brand-new,185,1,1,1,majority
+brand-new,186,0.5,1,1,tie
+brand-new,187,1,1,1,one value
+brand-new,188,1,1,1,tie
+brand-new,189,0.5,1,1,tie
+brand-new,190,1,1,1,one value
+brand-new,191,1,1,1,one value
+brand-new,192,1,1,1,one value
+brand-new,193,1,1,1,one value
+brand-new,194,1,1,1,one value
+brand-new,195,1,1,1,majority
+brand-new,196,1,1,1,one value
+brand-new,197,1,1,1,tie
+brand-new,198,0,0,0,majority
+brand-new,199,1,1,1,one value
+brand-new,200,1,1,1,one value
+brand-new,201,1,1,1,one value
+brand-new,202,1,1,1,majority
+brand-new,203,0.75,1,1,tie

@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,microtype,caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+\newcommand{\rg}[2]{[$#1$, $#2$]}
+\title{What Worked and What Did Not: Improving Small Open\\ Language Models for Maths and Science\\ with a Laptop and Limited GPUs}
+\author{Parth Singh\\ \small Computer science student, University of Indianapolis}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Small open language models run on a laptop but are weak at maths and science, and it is not obvious which cheap steps make them better. This is a case study of what one student could show with a laptop, a balance of Colab units and Kaggle's weekly GPU allowance. The rules for keeping the 2B models and for the final exam were fixed before their scores were seen, and changes are reported with paired ranges over questions. Three things helped. Giving an untrained 2B model more room to answer (16,384 tokens instead of 4,096) added 14.8 points on a science set and 11.9 on unseen maths. Weighting votes with a small trained judge added 6.3 points over a plain vote on harder maths and science questions. Training the 2B model on 633 pairs of its own right and wrong answers added 4.4 points on harder maths and science, and 2.5 points \rg{+0.5}{+4.4} on a 998-question exam that was used once; a matched control trained on only the right half of the same pairs showed no gain on the harder and science questions (it did not take the exam). The trained model pays for this with answers 1.5 to 2.1 times as long and many more unfinished ones. Most other things did not work or could not be shown: training on outside reference solutions, more self-made data, the same recipe on a second model family, model-written search rules for an open grid problem, and teams of mixed models. No public record was beaten. We release the graded results, the exact point sets and a script that recomputes the main numbers.
+\end{abstract}
+
+\section{Introduction}
+Open language models with 0.8 to 9 billion parameters run on an ordinary laptop. They are cheap and private, but they fail often on competition maths and university science. Many papers report ways to improve such models. For a person with one laptop and a small GPU budget, the practical question is narrower: which of these steps still give a gain when they are done at small scale and tested fairly?
+
+We started from a simple hypothesis. Maths and science questions have checkable answers, so a small model can produce its own training data: its verified successes and failures. A program around the model (longer answers, voting, search) can then add more. We tested this step by step on Qwen3.5 models with 0.8B and 2B parameters, tried to transfer the best recipe to a second family, and tried to use small models to write search rules for an open problem.
+
+The contribution is a record, not a new method:
+\begin{itemize}\setlength\itemsep{1pt}
+\item one training result that passed a rule fixed in advance, an independent recheck and a once-only exam: learning from pairs of right and wrong answers, with a matched control that isolates the wrong answers;
+\item two larger gains that need no change to the answering model: a higher answer limit and a trained judge for votes;
+\item a list of steps that failed or could not be shown, with sample sizes and ranges;
+\item the measurement mistakes we made and found, some of which would have changed a conclusion.
+\end{itemize}
+
+\section{Related Work}
+\paragraph{Training on a model's own answers.} STaR fine-tunes on self-written reasoning that reached the right answer and repeats~\cite{zelikman2022star}. ReST-EM does the same with a yes-or-no check at larger scale~\cite{singh2023restem}, and rejection-sampling fine-tuning reports larger gains for weaker models~\cite{yuan2023rft}. Our round one is a small version of this idea. Imitating stronger models, in contrast, can transfer style without ability~\cite{gudibande2023false}, and models of 3B or less do not consistently benefit from long reasoning written by larger ones~\cite{li2025smallmodels}.
+
+\paragraph{Learning from wrong answers.} Direct preference optimisation~\cite{rafailov2023dpo} and its variants~\cite{hong2024orpo,meng2024simpo} learn from pairs of a better and a worse answer. Pang et al.\ apply it to right and wrong reasoning with an added likelihood term~\cite{pang2024irpo}; our pair loss follows them. Such training can make outputs longer~\cite{park2024length}, which we also see. Reports on small models disagree: one study with a verifier-weighted loss improves a 1.5B maths model~\cite{lu2025hardnegative}, while another trains a 3B model on its own right and wrong GSM8K answers on a free GPU and finds no gain~\cite{sani2026preference}. Our own two results disagree in the same way, a small gain on one family and none shown on another.
+
+\paragraph{Votes, judges and answer length.} Majority voting over sampled answers~\cite{wang2022selfconsistency} and trained verifiers~\cite{cobbe2021verifiers} are established ways to gain accuracy without changing the answering model, and more computing at answer time can sometimes replace a larger model~\cite{snell2024testtime}. Controlling how long a model may think changes accuracy as well~\cite{muennighoff2025s1}.
+
+\paragraph{Models that write search programs.} FunSearch~\cite{romeraparedes2024funsearch} and AlphaEvolve~\cite{novikov2025alphaevolve,georgiev2025exploration} let large models write programs that an evaluator scores, with new mathematical results. We tried this with models that fit on a laptop. Our test problem is the no-four-on-a-circle problem with lines included; about $2n$ points are known to be possible for large grids~\cite{ghosal2026noline}.
+
+\paragraph{Teams of models.} Layered groups of models can beat single ones~\cite{wang2024moa}, but the gains of multi-agent systems are often small~\cite{cemri2025multiagent}. The SmolSwarm project trained a 9B model on its own successful team work and found that training on solo solutions can lower team accuracy~\cite{benallal2026smolswarm}.
+
+\paragraph{Fair comparison.} We follow the advice to report error ranges and paired differences~\cite{miller2024errorbars}, with the bootstrap~\cite{efron1979bootstrap}. Fresh test questions matter because models can score higher on public benchmarks than on new questions of the same kind~\cite{zhang2024gsm1k}.
+
+We did not find a study with the same combination of steps, but our search was not exhaustive, and each step on its own is known. A recent one-GPU study of self-training on verified answers reaches a similarly sober conclusion in a synthetic domain~\cite{strozzi2026selftraining}.
+
+\section{Method}
+\paragraph{Models and hardware.} The trained models are Qwen3.5-0.8B and Qwen3.5-2B~\cite{qwen2026qwen35}, Nanbeige4.3-3B~\cite{nanbeige2026report} and SmolSwarm-9B~\cite{benallal2026smolswarm}. All work was done in December 2026 on one laptop (Apple M3 Pro), Colab GPUs (T4, L4, A100) paid from a balance of compute units, and Kaggle's free allowance of 30 GPU hours a week on two T4s.
+
+\paragraph{Test sets.} Table~\ref{tab:sets} lists them. Every training question was checked against all test sets by identity, exact text, any shared run of 13 words, and a number-blind similarity limit of 0.70. The brand-new and harder sets were written for this project by an AI model, recomputed in code and solved blind by a second model; items that did not agree were dropped. For the science set we kept the 618 of 710 questions whose stored answer a blind solver reproduced.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Set & Questions & Answers & Content & Tolerance \\
+\midrule
+Unseen maths & 400 & 4 & GSM8K and MATH test splits & 0.5\% \\
+Brand-new & 203 & 4 & word problems, maths, physics; new & 2\% \\
+Harder & 233 & 4 & university chemistry, maths, physics; new & 2\% \\
+Science & 618 & 2 & SciBench physics and TheoremQA & 5\% \\
+Final exam & 998 & 2 & 500 word problems, 498 competition maths & 0.5\% \\
+\bottomrule
+\end{tabular}
+\caption{Test sets. ``New'' sets were written for this work. Whole-number answers had to match exactly. Nanbeige and SmolSwarm gave one answer per question on the first four sets. The benchmark sources are \cite{cobbe2021verifiers,hendrycks2021math,wang2023scibench,chen2023theoremqa}.}
+\label{tab:sets}
+\end{table}
+
+\paragraph{Scoring.} Unless stated, answers were sampled at temperature 0.8, top-$p$ 0.95 and top-$k$ 50 with one engine per comparison. A question's score is the mean over its answers. Changes are paired by question, and ranges come from resampling whole questions within each set 20,000 times. Ranges are 95\% unless we say 98.3\%, which we used for the three training arms that were compared at once. We report single answers; votes appear only in the section on the judge. All tables use the last, corrected version of our answer reader. An unfinished answer counts as wrong.
+
+\paragraph{Training data.} The 0.8B model was trained in round one on about 1,070 of its own verified answers. For comparison it was also trained on 8,580 and on 19,785 checked reference solutions written by others. For the 2B model we drew 12,000 answers to 3,000 practice questions (56\% right). Gemini Helium and GPT-6.2 Sol solved the doubtful questions without seeing the key, and 350 questions whose key was not confirmed were dropped. From these answers we built four arms, all starting from the untrained 2B:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{S2}: 2,700 of its own right answers (338 steps);
+\item \textbf{P2}: 633 pairs of one right and one wrong answer to the same question, chosen close in length (the longer at most 1.5 times the shorter; 80 steps);
+\item \textbf{M2}: only the right answers of the same 633 pairs, same order and steps, as the control for P2;
+\item \textbf{J2}: a judge trained on 3,270 examples to say whether an answer is right (205 steps).
+\end{itemize}
+
+\paragraph{Pair training.} All arms are LoRA adapters~\cite{hu2021lora} of rank 16. For a question $x$ with right answer $y^{+}$ and wrong answer $y^{-}$, P2 minimises a preference loss~\cite{rafailov2023dpo} plus the likelihood of the right answer, as in~\cite{pang2024irpo}:
+\[
+\mathcal{L} = -\log\sigma\!\left(\beta\left[\log\frac{\pi(y^{+}|x)}{\pi_0(y^{+}|x)} - \log\frac{\pi(y^{-}|x)}{\pi_0(y^{-}|x)}\right]\right) - \lambda\,\frac{\log\pi(y^{+}|x)}{|y^{+}|},
+\]
+where $\pi_0$ is the untrained model, $\beta=0.1$, $\lambda=1$, the learning rate is $5\times10^{-5}$, and each step uses 8 pairs for one epoch. M2 uses the same code with the first term switched off.
+
+\paragraph{Keep-or-drop rule.} Fixed before any trained 2B model was scored: an arm is kept only if its gain on harder and science questions together has a 98.3\% range above zero, and its average change on unseen and brand-new questions is above $-2$ points. P2 also had to beat M2 to be preferred over it. The exam was graded only after the scores behind this rule had been rechecked with separately written code.
+
+\paragraph{Judged votes.} The judge gives each answer a probability of being right. Answers with the same value add up their probabilities and the largest total wins. The baseline is the plain majority vote; equal top values share the credit.
+
+\paragraph{An open problem.} To test discovery we used a public puzzle: place as many points as possible on an $n\times n$ grid with no four on a line or circle~\cite{minmaxarena2026nofour}. A model writes a short scoring rule, compiled code runs the search with it, and an exact checker counts the points. The bar to beat is the same search with a hand-written rule and no model.
+
+\section{Results}
+Figure~\ref{fig:changes} shows the main comparisons.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{changes.pdf}
+\caption{Main comparisons. Points are changes against the untrained model (for the answer limit, against the same model at 4,096 tokens; for the judge, against the plain vote). Bars are 95\% ranges, except the three 2B arms on harder and science questions, which are 98.3\%. A filled point means the range excludes zero.}
+\label{fig:changes}
+\end{figure}
+
+\subsection{More room to answer}
+The untrained 2B model was often stopped while still working. Raising the limit from 4,096 to 16,384 tokens moved science from 43.4\% to 58.2\% (+14.8 \rg{+11.9}{+17.7}) and unseen maths from 65.6\% to 77.5\% (+11.9 \rg{+9.4}{+14.4}). On a 400-question subset, tokens per answer about doubled, and unfinished answers fell from 38.0\% to 4.8\% in science and from 21.2\% to 3.5\% in maths. No adapter we trained gave a gain of this size, although the sets differ.
+
+\subsection{Its own answers against reference solutions (0.8B)}
+Training on the model's own right answers raised unseen maths from 32.6\% to 39.4\%, brand-new questions from 44.0\% to 53.9\% and science from 17.6\% to 22.9\% (Table~\ref{tab:small}). Training on eight times more data from outside solutions lowered the score a little on unseen maths and clearly on the other two sets. Doubling that data again changed little.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Trained on & Unseen maths & Brand-new & Science \\
+\midrule
+Own right answers (1,070) & $+6.8$ \rg{+4.3}{+9.2} & $+10.0$ \rg{+5.9}{+14.2} & $+5.3$ \rg{+3.2}{+7.5} \\
+Reference solutions (8,580) & $-2.8$ \rg{-5.6}{-0.1} & $-13.1$ \rg{-18.0}{-8.3} & $-4.6$ \rg{-7.0}{-2.2} \\
+Reference solutions (19,785) & $-1.1$ \rg{-3.8}{+1.6} & $-13.2$ \rg{-17.7}{-8.7} & $-4.0$ \rg{-6.6}{-1.4} \\
+\bottomrule
+\end{tabular}
+\caption{0.8B model, single answer, change against the untrained model in points with 95\% ranges. The limit was 4,096 tokens. One training seed per row.}
+\label{tab:small}
+\end{table}
+
+The answers show what changed. After training on reference solutions the model wrote 386 to 404 tokens instead of 1,876 and almost always finished, but only 30.9\% to 32.8\% of its readable answers were right, against 52.2\% before (unseen maths). This suggests that it copied the short style without the ability behind it. The gain from its own answers was mostly a gain in finishing: readable answers rose from 62.5\% to 73.1\%, worth about 5.5 of the 6.8 points if the added answers are right as often as the untrained model's. On the 314 questions where both models gave a readable answer there was also a gain of 5.9 points \rg{+2.3}{+9.5}, but that split was chosen after seeing the result.
+
+\subsection{Learning from wrong answers (2B)}
+Table~\ref{tab:arms} gives the three answering arms. Only P2 passed the rule. Its matched control M2 saw the same right answers in the same order and gained nothing, so the wrong answers carry the effect: P2 minus M2 is +4.3 points \rg{+1.9}{+6.8} on harder and science questions. S2, with four times as many right answers, also failed. An independent recheck with its own reader, grader and resampling reached the same decisions. After its own reader had been corrected, it disagreed with 6 of 18,320 grades.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Untrained & P2 pairs & M2 right half & S2 own right \\
+\midrule
+Harder (233 $\times$ 4) & 57.2 & \textbf{63.3} & 54.9 & 57.0 \\
+Science (618 $\times$ 2) & 58.2 & \textbf{62.0} & 59.1 & 59.6 \\
+Unseen maths (400 $\times$ 4) & 77.5 & \textbf{80.1} & 76.6 & 77.3 \\
+Brand-new (203 $\times$ 4) & 87.7 & \textbf{90.6} & 86.9 & 87.6 \\
+\midrule
+Harder + science, change & & $+4.4$ \rg{+1.5}{+7.3} & $+0.1$ \rg{-2.8}{+3.0} & $+1.0$ \rg{-1.8}{+3.8} \\
+Unseen + brand-new, change & & $+2.7$ \rg{+0.6}{+4.9} & $-0.9$ \rg{-2.9}{+1.2} & $-0.2$ \rg{-2.4}{+2.0} \\
+Decision & & kept & dropped & dropped \\
+\bottomrule
+\end{tabular}
+\caption{2B model at 16,384 tokens, single answer, percent right. Changes are in points with 98.3\% ranges.}
+\label{tab:arms}
+\end{table}
+
+\paragraph{The final exam.} P2 and the untrained model then answered 998 new questions once. The one planned comparison gave 79.3\% against 81.7\%, +2.5 points \rg{+0.5}{+4.4}. By part, which was outside the rule, the gain was in word problems (+5.8 \rg{+3.1}{+8.5}) and not in competition maths ($-0.9$ \rg{-3.7}{+1.9}).
+
+\paragraph{What it costs.} P2 thinks longer and often does not finish (Table~\ref{tab:cost}). The pairs were matched in length, so this was not taught on purpose. In an exploratory run with 32,768 tokens on the harder set, P2 rose from 64.4\% to 72.3\% (+7.9 \rg{+2.8}{+13.3}) and unfinished answers fell from 24.5\% to 8.4\%. The untrained model was not run at that limit, so this is no fair comparison between the two.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Unfinished answers (\%)} & \multicolumn{2}{c}{Tokens per answer} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & Untrained & P2 & Untrained & P2 \\
+\midrule
+Harder & 2.6 & 24.9 & 5,000 & 9,795 \\
+Science & 3.4 & 21.8 & 4,443 & 8,407 \\
+Final exam & 1.3 & 7.8 & 1,797 & 2,989 \\
+\bottomrule
+\end{tabular}
+\caption{The price of pair training: longer answers, and more that hit the 16,384-token limit.}
+\label{tab:cost}
+\end{table}
+
+\subsection{A trained judge for votes}
+On the untrained 2B model's answers, the vote weighted by the trained judge beat the plain vote by 6.3 points \rg{+4.7}{+7.9} on harder and science questions together (harder +4.0 \rg{+1.0}{+7.2}, science +7.1 \rg{+5.3}{+9.1}). The untrained judge added 2.5 points \rg{+1.0}{+4.1}. On the easier sets the trained judge added 2.1 points (unseen maths) and 0.5 (brand-new, not shown). All of the gain came from tied votes (414 questions, +12.9 points); on the 110 questions with a clear majority it was zero. Science had only two answers per question, so every disagreement there is a tie and the plain vote is a coin flip. On P2's answers the same judge added 1.9 points \rg{+0.8}{+3.0}; this last number was not rechecked independently.
+
+\section{What Did Not Work}
+\paragraph{The same recipe on a second family.} Nanbeige 3B was trained on 537 of the same pairs (those that fit its limits). Over 1,454 questions it moved from 58.5\% to 59.8\%, +1.2 points \rg{-1.1}{+3.6}: no gain shown (Table~\ref{tab:nb}). The harder set alone rose by 9.0 points, but that is the best of four sets with one answer per question, so it needs a repeat before anyone should believe it. The pairs were written by a different model, and during training the right answer of a pair was ranked first only 42\% to 66\% of the time, close to guessing.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Set & Questions & Untrained & Trained & Change & Now right / now wrong \\
+\midrule
+Harder & 233 & 30.9 & 39.9 & $+9.0$ \rg{+2.6}{+15.5} & 42 / 21 \\
+Brand-new & 203 & 80.3 & 81.8 & $+1.5$ \rg{-3.9}{+6.9} & 18 / 15 \\
+Unseen maths & 400 & 73.8 & 73.5 & $-0.25$ \rg{-4.5}{+4.0} & 35 / 36 \\
+Science & 618 & 51.9 & 51.1 & $-0.8$ \rg{-4.7}{+3.1} & 73 / 78 \\
+All & 1,454 & 58.5 & 59.8 & $+1.2$ \rg{-1.1}{+3.6} & 168 / 150 \\
+\bottomrule
+\end{tabular}
+\caption{Nanbeige 3B before and after pair training: one answer per question, thinking off, one training seed. Changes in points with 95\% ranges.}
+\label{tab:nb}
+\end{table}
+
+\paragraph{More self-made data.} A second round on the 0.8B model used 5,278 of its own right answers instead of 1,070. It gained a little on unseen maths (+2.7 \rg{+0.2}{+5.1}), but not on unseen and brand-new questions together (+1.8 \rg{-0.2}{+3.8}), and a control trained on only 1,070 rows from the same answers scored the same (difference +0.1 \rg{-1.8}{+2.0}).
+
+\paragraph{A strong 9B model.} SmolSwarm-9B was trained on 535 of the pairs. The before-and-after test hit a time limit: the untrained model finished, the trained one did not, so we report no effect. The untrained model already gets 1,343 of the 1,454 questions right (92.4\%; harder 94.0\%, brand-new 98.5\%, unseen maths 97.0\%, science 86.7\%). Our test sets are too easy for it, and a finished test could show only a small gain.
+
+\paragraph{Search rules written by models.} In ten trials of 45 minutes (eight with models, two with code only) on grid sizes 12 to 20, 155 model-written rules were tested and none was kept; against their parent rules they won 359 games and lost 486. In a separate pilot, an untrained SmolSwarm-9B wrote 96 answers to 24 starting rules, and 33 (34\%) were proven better than their start. Almost all of these improved weak rules: 56\% success from far below the strong hand-written rule, 9\% from close to it, and none beat it. Always answering with the hand-written rule would have beaten 95.8\% of the starts. Training a model on this task is not finished and no result is claimed.
+
+\paragraph{Records.} Compiled search with hand-written rules and no model reached the best value on the public leaderboard~\cite{minmaxarena2026nofour} for one grid size (63 points at $n=33$) and stayed one to three points short for the other 19 sizes from 31 to 50 (Figure~\ref{fig:records}). For these sizes the leaderboard holds checked entries by its users, not published theorems. No entry was beaten.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{records.pdf}
+\caption{Best point sets found by search without a model, as points short of the public leaderboard read on 22 December 2026 (its value for $n=42$ has since risen by one point). Search time differed between sizes.}
+\label{fig:records}
+\end{figure}
+
+\paragraph{Teams of models.} In two small early tasks with three seeds each, teams of small models gave no advantage over a single model that we could show. A first result in favour of mixed teams came largely from a fault in the prompt, which made the large local model write invalid output; it disappeared when the prompt was fixed.
+
+\subsection{Mistakes in measurement}
+Some of these would have changed a conclusion if we had not found them.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{One pass over 200 questions is not repeatable.} The same untrained model scored 72, 60 and 63 on the same questions with three engines; its four-answer average was 64. An early gain of 5.5 points was inside that noise.
+\item \textbf{Sampling settings can swamp a method.} A first scoring used the model card's settings by mistake. The untrained 0.8B model then scored 18.6\% on unseen maths instead of 32.0\% (both with the first answer reader). Those scores were thrown away.
+\item \textbf{The answer reader matters.} It was corrected twice, for example to accept ``Answer'' in any case and exact forms such as $4/e$. With the first version, the 0.8B model's gains from its own answers looked up to 1.1 points larger, and the small loss from 8,580 reference solutions could not be told from zero.
+\item \textbf{Forcing an answer looks like progress.} Making the model state an answer on unfinished replies raised readable answers from 128 to 190 of 200 but right answers only from 60 to 63.
+\item \textbf{Right answers can be luck.} Of 100 self-made training answers that passed the answer check, 19 had faulty reasoning.
+\end{itemize}
+
+\section{Limits}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Each arm was trained once, with one seed. The ranges cover the choice of questions and sampled answers, not training luck.
+\item The P2 gain holds at a 16,384-token limit. It was not tested at equal token use, and P2 uses 1.5 to 2.1 times the tokens.
+\item The exam gain is small and came from word problems only.
+\item Many comparisons were made across the project. Only the 2B arms were corrected for that, and only among themselves.
+\item The brand-new and harder sets were written by an AI model. Not all answer keys of the public sets were checked. Training text was compared with tests by wording, so a paraphrased question could have slipped through.
+\item The public test sets are older than the base models, which may have seen them. This affects both sides of each comparison but makes absolute scores unreliable.
+\item Nanbeige and SmolSwarm were scored with one answer per question, and the SmolSwarm test is unfinished.
+\end{itemize}
+
+\section{Disclosure}
+The author is a student who worked alone with AI tools. AI models were used to plan experiments, write and review code, review the statistics, write two test sets and some search rules, solve questions blind to check answer keys, and help write this paper; the PaperOrchestra instructions~\cite{song2026paperorchestra} were used for its structure. Gemini Helium and GPT-6.2 Sol solved doubtful practice questions without seeing the key, and this decided which questions were used for the 2B arms and the judge, whose pairs were also used for Nanbeige and SmolSwarm. The training answers were written by the Qwen models themselves (0.8B for its own arms, the untrained 2B for the 2B arms), except for the reference-solution arms. The ``independent recheck'' was done by a different AI model from the one that wrote the original scoring code, not by a second person. No AI system is an author, and the author is responsible for the content. This paper has not been peer reviewed.
+
+\section{Conclusion}
+For a small model on a small budget, the cheapest steps came first: let it finish, then let it vote with a judge. Training helped when the data was the model's own: right answers were enough for the 0.8B, but on the 2B only pairs that included its mistakes passed. The gain that survived a once-only exam was 2.5 points, at the price of longer answers. Outside solutions, a second model family and teams gave no gain we can show, and more data of the same kind gave little. The next steps are a repeat on Nanbeige's harder set, a test hard enough for a 9B model, pair training that does not lengthen answers, and training models on verified search rules, which is where an untrained model already improves weak starting points.
+
+\section*{Data and code}
+The repository \url{https://github.com/Ps23102004/small-models-on-a-laptop} holds one line per graded answer (52,574 answers, without question text), the judge's votes, the point sets for grid sizes 31 to 50, the pair trainer, and a script that recomputes the main numbers and checks every point set. The two new test sets are not published, so that they stay unseen. Trained weights are not released.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}
