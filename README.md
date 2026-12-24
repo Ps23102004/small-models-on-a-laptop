@@ -2,7 +2,9 @@
 
 I tried to make small open language models (0.8B to 9B) better at maths and science with one laptop, a balance of Colab units and Kaggle's weekly GPU hours. This is the report and the evidence. The full write-up is in [`paper/paper.pdf`](paper/paper.pdf). Its appendices give the methods in detail, every experiment including the failed ones, and the reading behind the plans.
 
-**Short answer: yes, there are gains.** The largest came from longer answers. Pair training added a small one on the final exam. Nothing new was discovered, and no public record was beaten.
+**Short answer: yes, there are gains, with a catch.** The largest came from longer answers. Pair training added a small one on the final exam, but only when the model has room for long answers. Nothing new was discovered, and no public record was beaten.
+
+![Main comparisons with 95% ranges](paper/figures/fig_main_changes.png)
 
 ## What helped
 
@@ -14,7 +16,11 @@ I tried to make small open language models (0.8B to 9B) better at maths and scie
 | Training on its own right answers, unseen maths | Qwen3.5-0.8B | 32.6% | 39.4% | +6.8 [+4.3, +9.2] |
 | **Training on pairs of its own right and wrong answers, final exam used once** | Qwen3.5-2B | 79.3% | **81.7%** | **+2.5 [+0.5, +4.4]** |
 
-The pair training was kept by a rule fixed in advance. A control trained on only the right half of the same pairs showed no gain on the earlier tests (it did not take the exam), so the wrong answers matter. It has a price: answers are 1.5 to 2.1 times as long, and on the harder test 24.9% do not finish (2.6% before). The exam gain came from word problems only.
+The pair training was kept by a rule fixed in advance. A control trained on only the right half of the same pairs showed no gain on the earlier tests (it did not take the exam), so the gain came with the wrong answers (one training run). It has a price: answers are 1.5 to 2.1 times as long, and on the harder test 24.9% do not finish (2.6% before). The exam gain came from word problems only.
+
+**The catch.** If answers are stopped at 8,192 tokens, the pair-trained model is 13.3 points *worse* than the untrained one on harder maths and science. There the two cross near 14,000 tokens. On the exam they cross near 6,700, and a gain is shown from about 10,000. And on science, two untrained answers picked by the trained judge beat one answer of the pair-trained model by 4.4 points [+1.1, +7.7] for about the same generated tokens. Both were worked out from the saved answers after the results were known.
+
+![Score against answer limit, before and after pair training](paper/figures/fig_score_by_token_limit.png)
 
 ## What did not work, or could not be shown
 
@@ -26,7 +32,11 @@ The pair training was kept by a rule fixed in advance. A control trained on only
 | The same pairs on SmolSwarm-9B | Test unfinished. The untrained model already gets 92.4% right, so the test is too easy for it |
 | Models writing search rules for an open grid puzzle | 155 rules tested in the search loop, none kept |
 | Search without a model on that puzzle | Equal to the public leaderboard for one size (63 points, n = 33), one to three points short for 19 others |
-| Teams of mixed models | Beat a single 9B model on one of two small tasks, but not shown to beat their strongest member |
+| Teams of mixed models | Not shown to beat their strongest member on two small tasks. An early win came from a faulty prompt |
+
+![The 0.8B model trained on its own right answers or on outside solutions](paper/figures/fig_small_model_sources.png)
+
+Outside solutions taught the small model to finish its answers, not to get them right.
 
 ## Check it yourself
 
@@ -49,7 +59,7 @@ This takes a few seconds. It recomputes the main numbers above from `results/` a
 ## Limits
 
 - Each arm was trained once, with one seed.
-- The gain from pair training holds at a 16,384-token limit and was not tested at equal token use.
+- The gain from pair training holds at a 16,384-token limit. At lower limits it shrinks or turns into a loss, and on science the same number of generated tokens did better as two answers and a judge.
 - Two of the test sets were written by an AI model. They are not published, so that they stay unseen.
 - Trained weights are not released.
 - The paper is not peer reviewed.
